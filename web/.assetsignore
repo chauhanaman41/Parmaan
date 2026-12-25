@@ -1,0 +1,6 @@
+# Local-only workbench assets (served by Node on http://127.0.0.1:4310; not needed on Cloudflare static host)
+app.html
+app.js
+render.js
+styles.css
+vendor/
