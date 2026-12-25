@@ -1,0 +1,48 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 835 >>
+stream
+BT /F1 20 Tf 50 727 Td (MEDICAL BILL) Tj ET
+BT /F1 11 Tf 50 681 Td (Hospital: Sunrise Hospital, Pune) Tj ET
+BT /F1 11 Tf 50 657 Td (Patient: Aditi Rao) Tj ET
+BT /F1 11 Tf 50 633 Td (Bill Date: 2026-11-14) Tj ET
+BT /F1 11 Tf 50 609 Td (Bill Number: SB-2026-11451) Tj ET
+BT /F1 10 Tf 50 562 Td (Item                    Qty    Rate        Amount) Tj ET
+BT /F1 10 Tf 50 540 Td (Room rent \(General ward\)   4   4500   18000) Tj ET
+BT /F1 10 Tf 50 520 Td (ICU charges   1   9000   9000) Tj ET
+BT /F1 10 Tf 50 500 Td (Laboratory tests   1   8200   8200) Tj ET
+BT /F1 10 Tf 50 480 Td (Medicines   1   11500   11500) Tj ET
+BT /F1 10 Tf 50 460 Td (Doctor consultation   4   1500   6000) Tj ET
+BT /F1 10 Tf 50 440 Td (Ambulance   1   3000   3000) Tj ET
+BT /F1 11 Tf 50 411 Td (Total: INR 55,800   Discount: INR 0   Net Payable: INR 55,800) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Title (medical_bill_1.pdf) /Producer (Pramaan) /CreationDate (D:20261224000000+00'00') >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+0000001197 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1306
+%%EOF

@@ -1,0 +1,14 @@
+{
+  "name": "pramaan",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "eval": "node eval/harness.mjs",
+    "demo": "node tools/demo.mjs",
+    "gen-samples": "powershell.exe -NoProfile -File tools/render-hindi.ps1 && node tools/gen-samples.mjs"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "scenarios": [
+    {
+      "id": "loan",
+      "domain": "banking",
+      "dir": "samples/banking",
+      "name": "Loan file — underwriting review"
+    },
+    {
+      "id": "hindi_stmt",
+      "domain": "banking",
+      "dir": "samples/hindi_stmt",
+      "name": "Hindi statement + KYC bundle"
+    },
+    {
+      "id": "claim",
+      "domain": "insurance",
+      "dir": "samples/insurance",
+      "name": "Health insurance claim"
+    },
+    {
+      "id": "contract",
+      "domain": "legal",
+      "dir": "samples/legal_contract",
+      "name": "Contract review + case file"
+    },
+    {
+      "id": "hindi_notice",
+      "domain": "legal",
+      "dir": "samples/hindi_notice",
+      "name": "Hindi legal notice + explanation"
+    }
+  ]
+}

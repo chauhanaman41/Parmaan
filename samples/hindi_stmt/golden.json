@@ -1,0 +1,102 @@
+{
+  "intake_date": "2026-12-24",
+  "expected_fields": {
+    "loan_application_hi.png": {
+      "applicant_name": "राजेश कुमार वर्मा",
+      "pan": "CDEPV5678K",
+      "dob": "1992-07-23",
+      "loan_amount": 800000,
+      "purpose": "vehicle",
+      "monthly_income": 60000,
+      "employer": "अमर ट्रेडर्स",
+      "declared_emis": 0,
+      "application_date": "2026-12-18"
+    },
+    "bank_statement_hi.png": {
+      "account_holder": "राजेश वर्मा",
+      "account_number": "30987654321",
+      "bank_name": "भारतीय स्टेट बैंक",
+      "period_from": "2026-09-01",
+      "period_to": "2026-11-30",
+      "opening_balance": 12450,
+      "closing_balance": 91200,
+      "transactions[0].date": "2026-09-03",
+      "transactions[0].description": "वेतन - अमर ट्रेडर्स",
+      "transactions[0].type": "credit",
+      "transactions[0].amount": 45000,
+      "transactions[0].category": "salary",
+      "transactions[1].date": "2026-09-05",
+      "transactions[1].description": "किराया भुगतान",
+      "transactions[1].type": "debit",
+      "transactions[1].amount": 12000,
+      "transactions[1].category": "rent",
+      "transactions[2].date": "2026-09-10",
+      "transactions[2].description": "बिजली बिल",
+      "transactions[2].type": "debit",
+      "transactions[2].amount": 1850,
+      "transactions[2].category": "other",
+      "transactions[3].date": "2026-09-15",
+      "transactions[3].description": "एटीएम निकासी",
+      "transactions[3].type": "debit",
+      "transactions[3].amount": 5000,
+      "transactions[3].category": "cash",
+      "transactions[4].date": "2026-10-03",
+      "transactions[4].description": "वेतन - अमर ट्रेडर्स",
+      "transactions[4].type": "credit",
+      "transactions[4].amount": 45000,
+      "transactions[4].category": "salary",
+      "transactions[5].date": "2026-10-05",
+      "transactions[5].description": "किराया भुगतान",
+      "transactions[5].type": "debit",
+      "transactions[5].amount": 12000,
+      "transactions[5].category": "rent",
+      "transactions[6].date": "2026-10-12",
+      "transactions[6].description": "स्कूल फीस",
+      "transactions[6].type": "debit",
+      "transactions[6].amount": 3200,
+      "transactions[6].category": "other",
+      "transactions[7].date": "2026-10-20",
+      "transactions[7].description": "एटीएम निकासी",
+      "transactions[7].type": "debit",
+      "transactions[7].amount": 6000,
+      "transactions[7].category": "cash",
+      "transactions[8].date": "2026-11-03",
+      "transactions[8].description": "वेतन - अमर ट्रेडर्स",
+      "transactions[8].type": "credit",
+      "transactions[8].amount": 45000,
+      "transactions[8].category": "salary",
+      "transactions[9].date": "2026-11-05",
+      "transactions[9].description": "किराया भुगतान",
+      "transactions[9].type": "debit",
+      "transactions[9].amount": 12000,
+      "transactions[9].category": "rent",
+      "transactions[10].date": "2026-11-18",
+      "transactions[10].description": "चिकित्सा बिल",
+      "transactions[10].type": "debit",
+      "transactions[10].amount": 4200,
+      "transactions[10].category": "other"
+    }
+  },
+  "expected_flags": [
+    {
+      "rule_id": "BANK.DOC.01",
+      "severity": "critical",
+      "detail_contains": "pan_card"
+    },
+    {
+      "rule_id": "BANK.DOC.01",
+      "severity": "critical",
+      "detail_contains": "payslip"
+    },
+    {
+      "rule_id": "BANK.DOC.03",
+      "severity": "critical",
+      "detail_contains": "राजेश वर्मा"
+    },
+    {
+      "rule_id": "BANK.STMT.05",
+      "severity": "critical",
+      "detail_contains": "540000"
+    }
+  ]
+}

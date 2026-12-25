@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pramaan Workbench — प्रमाण · Local Verification App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand" title="Back to Main Page">
+      <span class="brand-mark">प्र</span>
+      <span class="brand-name">Pramaan</span>
+      <span class="brand-sub">workbench</span>
+    </a>
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-route="#/demo">Demo</button>
+      <button class="tab" data-route="#/cases">Cases</button>
+      <button class="tab" data-route="#/gallery">Gallery</button>
+      <button class="tab" data-route="#/audit">Audit</button>
+    </nav>
+    <div class="site-links">
+      <a class="site-link" href="index.html">Home</a>
+      <a class="site-link" href="docs.html">Docs</a>
+      <a class="site-link" href="setup.html">Setup</a>
+    </div>
+    <div class="health" id="health" title="Server health">
+      <span class="dot" id="health-dot"></span>
+      <span id="health-text">…</span>
+    </div>
+  </header>
+
+  <main id="main" class="main"></main>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modal-title"></span>
+        <button class="icon-btn" id="modal-close" title="Close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="vendor/echarts.min.js"></script>
+  <script src="vendor/mermaid.min.js"></script>
+  <script src="render.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 274 >>
+stream
+BT /F1 20 Tf 50 727 Td (PERMANENT ACCOUNT NUMBER) Tj ET
+BT /F1 11 Tf 50 681 Td (PAN: ABCPS1234F) Tj ET
+BT /F1 11 Tf 50 657 Td (Name: Ramesh Kumar Sharma) Tj ET
+BT /F1 11 Tf 50 633 Td (Father Name: Suresh Sharma) Tj ET
+BT /F1 11 Tf 50 609 Td (Date of Birth: 1988-04-12) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Title (pan_card.pdf) /Producer (Pramaan) /CreationDate (D:20261224000000+00'00') >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+0000000636 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+739
+%%EOF

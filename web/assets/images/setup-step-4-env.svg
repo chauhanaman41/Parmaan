@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Configure .env file for Mock Mode or Live Sarvam API Mode">
+  <defs>
+    <pattern id="plusGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M18 14v8M14 18h8" stroke="#6D28D9" stroke-width="1.2" stroke-linecap="round" opacity="0.22"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F5F2FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#4C1D95" flood-opacity="0.16"/>
+    </filter>
+    <filter id="termShadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#0F172A" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F5F2FF"/>
+  <rect width="1280" height="720" fill="url(#plusGrid)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <!-- Header badge -->
+  <g transform="translate(88, 62)">
+    <rect width="268" height="38" rx="19" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <circle cx="22" cy="19" r="5" fill="#6D28D9"/>
+    <text x="38" y="24" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#4C1D95">Step 4 · Environment Config</text>
+  </g>
+
+  <!-- Left Dark-Slate .env Editor Card -->
+  <g transform="translate(88, 128)" filter="url(#termShadow)">
+    <rect width="656" height="476" rx="22" fill="#0F172A" stroke="#7C3AED" stroke-width="1.8" stroke-opacity="0.45"/>
+    <!-- Editor title bar -->
+    <rect width="656" height="54" rx="22" fill="#1E293B"/>
+    <rect y="32" width="656" height="22" fill="#1E293B"/>
+    <line x1="0" y1="54" x2="656" y2="54" stroke="#334155" stroke-width="1"/>
+    <circle cx="28" cy="27" r="6.5" fill="#F87171"/>
+    <circle cx="50" cy="27" r="6.5" fill="#FBBF24"/>
+    <circle cx="72" cy="27" r="6.5" fill="#34D399"/>
+    <text x="104" y="32" font-family="Cascadia Mono, Consolas, monospace" font-size="15" font-weight="600" fill="#E2E8F0">.env</text>
+    <rect x="524" y="14" width="110" height="26" rx="13" fill="#312E81"/>
+    <text x="579" y="31" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#C4B5FD">gitignored</text>
+
+    <!-- Line numbers -->
+    <g font-family="Cascadia Mono, Consolas, monospace" font-size="18" fill="#475569">
+      <text x="28" y="102">1</text>
+      <text x="28" y="138">2</text>
+      <text x="28" y="174">3</text>
+      <text x="28" y="210">4</text>
+      <text x="28" y="246">5</text>
+      <text x="28" y="282">6</text>
+      <text x="28" y="318">7</text>
+      <text x="28" y="354">8</text>
+      <text x="28" y="390">9</text>
+      <text x="22" y="426">10</text>
+    </g>
+
+    <!-- Code lines -->
+    <g font-family="Cascadia Mono, Consolas, monospace" font-size="18">
+      <text x="64" y="102" fill="#64748B"># Leave blank for free offline Mock Mode</text>
+      <text x="64" y="138"><tspan fill="#A78BFA">SARVAM_API_KEY</tspan><tspan fill="#94A3B8">=</tspan></text>
+      <text x="64" y="174"><tspan fill="#A78BFA">PRAMAAN_PROVIDER</tspan><tspan fill="#94A3B8">=</tspan><tspan fill="#86EFAC">auto</tspan></text>
+      <text x="64" y="210"><tspan fill="#A78BFA">SARVAM_VISION_MODEL</tspan><tspan fill="#94A3B8">=</tspan><tspan fill="#86EFAC">sarvam-vision-v1</tspan></text>
+      <text x="64" y="246"><tspan fill="#A78BFA">SARVAM_LLM_MODEL</tspan><tspan fill="#94A3B8">=</tspan><tspan fill="#86EFAC">sarvam-105b</tspan></text>
+      <text x="64" y="282" fill="#64748B"># Confidence auto-routing bands</text>
+      <text x="64" y="318"><tspan fill="#A78BFA">AUTO_TRUST</tspan><tspan fill="#94A3B8">=</tspan><tspan fill="#FDE68A">0.90</tspan></text>
+      <text x="64" y="354"><tspan fill="#A78BFA">REVIEW_BAND</tspan><tspan fill="#94A3B8">=</tspan><tspan fill="#FDE68A">0.60</tspan></text>
+      <text x="64" y="390"><tspan fill="#A78BFA">HOST</tspan><tspan fill="#94A3B8">=</tspan><tspan fill="#7DD3FC">127.0.0.1</tspan></text>
+      <text x="64" y="426"><tspan fill="#A78BFA">PORT</tspan><tspan fill="#94A3B8">=</tspan><tspan fill="#FDE68A">4310</tspan></text>
+    </g>
+
+    <!-- Active highlight bar on SARVAM_API_KEY -->
+    <rect x="56" y="116" width="576" height="30" rx="6" fill="#7C3AED" fill-opacity="0.14"/>
+  </g>
+
+  <!-- Right Side Mode Comparison Cards -->
+  <!-- Card 1: Mock Mode (Recommended Default) -->
+  <g transform="translate(790, 148)" filter="url(#cardShadow)">
+    <rect width="402" height="196" rx="22" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+    <rect x="24" y="24" width="168" height="30" rx="15" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <circle cx="40" cy="39" r="5" fill="#059669"/>
+    <text x="53" y="44" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#059669">RECOMMENDED</text>
+    <text x="24" y="90" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#0F172A">Mock Mode</text>
+    <text x="24" y="118" font-family="Inter, Segoe UI, sans-serif" font-size="15.5" fill="#475569">Free &amp; offline — zero API key</text>
+    <text x="24" y="142" font-family="Inter, Segoe UI, sans-serif" font-size="15.5" fill="#475569">No Sarvam credits consumed</text>
+    <rect x="24" y="158" width="194" height="22" rx="6" fill="#F1F5F9"/>
+    <text x="34" y="174" font-family="Cascadia Mono, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0F172A">SARVAM_API_KEY=(empty)</text>
+  </g>
+
+  <!-- Card 2: Live Sarvam Mode -->
+  <g transform="translate(790, 382)" filter="url(#cardShadow)">
+    <rect width="402" height="196" rx="22" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.8"/>
+    <rect x="24" y="24" width="134" height="30" rx="15" fill="#EBE4FF"/>
+    <circle cx="40" cy="39" r="5" fill="#6D28D9"/>
+    <text x="53" y="44" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#4C1D95">OPTIONAL</text>
+    <text x="24" y="90" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#0F172A">Live Sarvam Mode</text>
+    <text x="24" y="118" font-family="Inter, Segoe UI, sans-serif" font-size="15.5" fill="#475569">Real Sarvam Vision v1 extraction</text>
+    <text x="24" y="142" font-family="Inter, Segoe UI, sans-serif" font-size="15.5" fill="#475569">&amp; Sarvam 105B reasoning</text>
+    <rect x="24" y="158" width="232" height="22" rx="6" fill="#F5F2FF"/>
+    <text x="34" y="174" font-family="Cascadia Mono, Consolas, monospace" font-size="12.5" font-weight="600" fill="#4C1D95">api-subscription-key header</text>
+  </g>
+
+  <!-- Subtle connector line -->
+  <path d="M 744 259 C 768 259, 766 246, 790 246" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <path d="M 744 259 C 768 259, 766 476, 790 476" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 5" opacity="0.7"/>
+</svg>

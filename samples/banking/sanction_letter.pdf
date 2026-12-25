@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 608 >>
+stream
+BT /F1 20 Tf 50 727 Td (SANCTION LETTER) Tj ET
+BT /F1 11 Tf 50 681 Td (Sanctioned Amount: INR 18,00,000) Tj ET
+BT /F1 11 Tf 50 657 Td (Interest Rate: 8.65% p.a.) Tj ET
+BT /F1 11 Tf 50 633 Td (Tenure: 240 months) Tj ET
+BT /F1 11 Tf 50 609 Td (EMI: INR 15,740) Tj ET
+BT /F1 11 Tf 50 585 Td (Sanction Date: 2026-11-28) Tj ET
+BT /F1 11 Tf 50 561 Td (Loan Type: Home Loan) Tj ET
+BT /F1 11 Tf 50 537 Td (Condition 1: Property title verification) Tj ET
+BT /F1 11 Tf 50 513 Td (Condition 2: Disbursement linked to construction stage) Tj ET
+BT /F1 11 Tf 50 489 Td (Condition 3: Insurance assignment to the bank) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Title (sanction_letter.pdf) /Producer (Pramaan) /CreationDate (D:20261224000000+00'00') >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+0000000970 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1080
+%%EOF

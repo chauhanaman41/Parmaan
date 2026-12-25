@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 7 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 1051 >>
+stream
+BT /F1 20 Tf 50 727 Td (POLICY SCHEDULE) Tj ET
+BT /F1 11 Tf 50 681 Td (Policy Number: POL-2025-887766) Tj ET
+BT /F1 11 Tf 50 657 Td (Insured: Aditi Rao) Tj ET
+BT /F1 11 Tf 50 633 Td (Insurer: Suraksha Health Insurance Co. Ltd.) Tj ET
+BT /F1 11 Tf 50 609 Td (Sum Insured: INR 5,00,000) Tj ET
+BT /F1 11 Tf 50 585 Td (Premium: INR 22,400) Tj ET
+BT /F1 11 Tf 50 561 Td (Start: 2026-10-25) Tj ET
+BT /F1 11 Tf 50 537 Td (End: 2027-10-24) Tj ET
+BT /F1 11 Tf 50 513 Td (Term: 1 year) Tj ET
+BT /F1 12 Tf 50 460 Td (Clauses:) Tj ET
+BT /F1 10 Tf 50 432 Td (C1 [coverage] In-patient hospitalization  In-patient hospitalization expenses are covered up to the sum insured \(n/a\)) Tj ET
+BT /F1 10 Tf 50 406 Td (C2 [limit] Room rent  Room rent is limited to INR 5,000 per day \(5000 per day\)) Tj ET
+BT /F1 10 Tf 50 380 Td (C3 [limit] ICU charges  ICU charges are limited to INR 10,000 per day \(10000 per day\)) Tj ET
+BT /F1 10 Tf 50 354 Td (C4 [waiting_period] Initial waiting period  30 days from policy inception; no claim except for accidents \(30 days\)) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Length 629 >>
+stream
+BT /F1 16 Tf 50 716 Td (POLICY SCHEDULE \(continued\)) Tj ET
+BT /F1 10 Tf 50 692 Td (C5 [waiting_period] Vector-borne diseases  24 months waiting for vector-borne diseases including dengue and malaria \(24 months\)) Tj ET
+BT /F1 10 Tf 50 674 Td (C6 [exclusion] Cosmetic surgery  Cosmetic or aesthetic treatments are not covered \(n/a\)) Tj ET
+BT /F1 10 Tf 50 656 Td (C7 [condition] Cashless pre-authorization  Cashless admission requires pre-authorization 48 hours before planned admission \(n/a\)) Tj ET
+BT /F1 10 Tf 50 638 Td (C8 [limit] Ambulance  Ambulance charges are limited to INR 2,500 per claim \(2500 per claim\)) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Title (policy_schedule.pdf) /Producer (Pramaan) /CreationDate (D:20261224000000+00'00') >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000373 00000 n 
+0000000443 00000 n 
+0000001546 00000 n 
+0000002226 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 8 0 R >>
+startxref
+2336
+%%EOF

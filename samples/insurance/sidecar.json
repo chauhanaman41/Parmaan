@@ -1,0 +1,2283 @@
+{
+  "intake_date": "2026-12-24",
+  "documents": {
+    "policy_schedule.pdf": {
+      "type": "policy_schedule",
+      "language": "en-IN",
+      "mode": "advanced",
+      "pages": 2,
+      "sha256": "e5984866232e0dbc9774a0d2c0bfa596df2f2d0d6993f3bed01fd5ca01fcd043",
+      "classify": {
+        "type": "policy_schedule",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: policy_schedule",
+        "job_id": "mock_claim_policy_schedule.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "policy_number": "POL-2025-887766",
+          "insured_name": "Aditi Rao",
+          "insurer": "Suraksha Health Insurance Co. Ltd.",
+          "sum_insured": 500000,
+          "premium": 22400,
+          "policy_start_date": "2026-10-25",
+          "policy_end_date": "2027-10-24",
+          "term_years": 1,
+          "clauses": [
+            {
+              "clause_id": "C1",
+              "category": "coverage",
+              "title": "In-patient hospitalization",
+              "text": "In-patient hospitalization expenses are covered up to the sum insured",
+              "limit_amount_or_period": ""
+            },
+            {
+              "clause_id": "C2",
+              "category": "limit",
+              "title": "Room rent",
+              "text": "Room rent is limited to INR 5,000 per day",
+              "limit_amount_or_period": "5000 per day"
+            },
+            {
+              "clause_id": "C3",
+              "category": "limit",
+              "title": "ICU charges",
+              "text": "ICU charges are limited to INR 10,000 per day",
+              "limit_amount_or_period": "10000 per day"
+            },
+            {
+              "clause_id": "C4",
+              "category": "waiting_period",
+              "title": "Initial waiting period",
+              "text": "30 days from policy inception; no claim except for accidents",
+              "limit_amount_or_period": "30 days"
+            },
+            {
+              "clause_id": "C5",
+              "category": "waiting_period",
+              "title": "Vector-borne diseases",
+              "text": "24 months waiting for vector-borne diseases including dengue and malaria",
+              "limit_amount_or_period": "24 months"
+            },
+            {
+              "clause_id": "C6",
+              "category": "exclusion",
+              "title": "Cosmetic surgery",
+              "text": "Cosmetic or aesthetic treatments are not covered",
+              "limit_amount_or_period": ""
+            },
+            {
+              "clause_id": "C7",
+              "category": "condition",
+              "title": "Cashless pre-authorization",
+              "text": "Cashless admission requires pre-authorization 48 hours before planned admission",
+              "limit_amount_or_period": ""
+            },
+            {
+              "clause_id": "C8",
+              "category": "limit",
+              "title": "Ambulance",
+              "text": "Ambulance charges are limited to INR 2,500 per claim",
+              "limit_amount_or_period": "2500 per claim"
+            }
+          ]
+        },
+        "annotations": {
+          "policy_number": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.5,
+                  0.5,
+                  0.75,
+                  0.54
+                ]
+              }
+            ]
+          },
+          "insured_name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.1,
+                  0.3,
+                  0.35,
+                  0.34
+                ]
+              }
+            ]
+          },
+          "insurer": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.42,
+                  0.34,
+                  0.67,
+                  0.38
+                ]
+              }
+            ]
+          },
+          "sum_insured": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.38,
+                  0.36,
+                  0.63,
+                  0.4
+                ]
+              }
+            ]
+          },
+          "premium": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.48,
+                  0.36,
+                  0.73,
+                  0.4
+                ]
+              }
+            ]
+          },
+          "policy_start_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.29,
+                  0.42,
+                  0.33
+                ]
+              }
+            ]
+          },
+          "policy_end_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.24,
+                  0.08,
+                  0.49,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "term_years": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.2,
+                  0.3,
+                  0.45,
+                  0.34
+                ]
+              }
+            ]
+          },
+          "clauses[0].clause_id": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.38,
+                  0.36,
+                  0.63,
+                  0.4
+                ]
+              }
+            ]
+          },
+          "clauses[0].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.29,
+                  0.43,
+                  0.54,
+                  0.47
+                ]
+              }
+            ]
+          },
+          "clauses[0].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.15,
+                  0.6,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "clauses[0].text": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.38,
+                  0.26,
+                  0.63,
+                  0.3
+                ]
+              }
+            ]
+          },
+          "clauses[0].limit_amount_or_period": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.49,
+                  0.33,
+                  0.74,
+                  0.37
+                ]
+              }
+            ]
+          },
+          "clauses[1].clause_id": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.06,
+                  0.12,
+                  0.31,
+                  0.16
+                ]
+              }
+            ]
+          },
+          "clauses[1].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.29,
+                  0.53,
+                  0.54,
+                  0.57
+                ]
+              }
+            ]
+          },
+          "clauses[1].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.09,
+                  0.13,
+                  0.34,
+                  0.17
+                ]
+              }
+            ]
+          },
+          "clauses[1].text": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.61,
+                  0.47,
+                  0.86,
+                  0.51
+                ]
+              }
+            ]
+          },
+          "clauses[1].limit_amount_or_period": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.26,
+                  0.32,
+                  0.51,
+                  0.36
+                ]
+              }
+            ]
+          },
+          "clauses[2].clause_id": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.34,
+                  0.38,
+                  0.59,
+                  0.42
+                ]
+              }
+            ]
+          },
+          "clauses[2].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.29,
+                  0.13,
+                  0.54,
+                  0.17
+                ]
+              }
+            ]
+          },
+          "clauses[2].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.2,
+                  0.4,
+                  0.45,
+                  0.44
+                ]
+              }
+            ]
+          },
+          "clauses[2].text": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.47,
+                  0.39,
+                  0.72,
+                  0.43
+                ]
+              }
+            ]
+          },
+          "clauses[2].limit_amount_or_period": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.4,
+                  0.1,
+                  0.65,
+                  0.14
+                ]
+              }
+            ]
+          },
+          "clauses[3].clause_id": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.25,
+                  0.35,
+                  0.5,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "clauses[3].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.29,
+                  0.23,
+                  0.54,
+                  0.27
+                ]
+              }
+            ]
+          },
+          "clauses[3].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.31,
+                  0.17,
+                  0.56,
+                  0.21
+                ]
+              }
+            ]
+          },
+          "clauses[3].text": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.1,
+                  0.1,
+                  0.35,
+                  0.14
+                ]
+              }
+            ]
+          },
+          "clauses[3].limit_amount_or_period": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.09,
+                  0.42,
+                  0.13
+                ]
+              }
+            ]
+          },
+          "clauses[4].clause_id": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.53,
+                  0.11,
+                  0.78,
+                  0.15
+                ]
+              }
+            ]
+          },
+          "clauses[4].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.06,
+                  0.12,
+                  0.31,
+                  0.16
+                ]
+              }
+            ]
+          },
+          "clauses[4].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.05,
+                  0.15,
+                  0.3,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "clauses[4].text": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.31,
+                  0.58,
+                  0.35
+                ]
+              }
+            ]
+          },
+          "clauses[4].limit_amount_or_period": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.31,
+                  0.37,
+                  0.56,
+                  0.41
+                ]
+              }
+            ]
+          },
+          "clauses[5].clause_id": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.21,
+                  0.37,
+                  0.46,
+                  0.41
+                ]
+              }
+            ]
+          },
+          "clauses[5].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.06,
+                  0.22,
+                  0.31,
+                  0.26
+                ]
+              }
+            ]
+          },
+          "clauses[5].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.16,
+                  0.42,
+                  0.41,
+                  0.46
+                ]
+              }
+            ]
+          },
+          "clauses[5].text": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.52,
+                  0.81,
+                  0.56
+                ]
+              }
+            ]
+          },
+          "clauses[5].limit_amount_or_period": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.08,
+                  0.36,
+                  0.33,
+                  0.4
+                ]
+              }
+            ]
+          },
+          "clauses[6].clause_id": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.49,
+                  0.13,
+                  0.74,
+                  0.17
+                ]
+              }
+            ]
+          },
+          "clauses[6].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.06,
+                  0.32,
+                  0.31,
+                  0.36
+                ]
+              }
+            ]
+          },
+          "clauses[6].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.27,
+                  0.19,
+                  0.52,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "clauses[6].text": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.19,
+                  0.23,
+                  0.44,
+                  0.27
+                ]
+              }
+            ]
+          },
+          "clauses[6].limit_amount_or_period": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.35,
+                  0.7,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "clauses[7].clause_id": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.4,
+                  0.1,
+                  0.65,
+                  0.14
+                ]
+              }
+            ]
+          },
+          "clauses[7].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.06,
+                  0.42,
+                  0.31,
+                  0.46
+                ]
+              }
+            ]
+          },
+          "clauses[7].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.61,
+                  0.17,
+                  0.86,
+                  0.21
+                ]
+              }
+            ]
+          },
+          "clauses[7].text": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.05,
+                  0.15,
+                  0.3,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "clauses[7].limit_amount_or_period": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "policy_schedule.pdf",
+                "bbox_norm": [
+                  0.59,
+                  0.13,
+                  0.84,
+                  0.17
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "policy_schedule.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "policy_schedule.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 2,
+          "pages_processed": 2,
+          "pages_succeeded": 2,
+          "pages_failed": 0
+        },
+        "job_id": "mock_claim_policy_schedule.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 2,
+            "type": "policy_schedule"
+          }
+        ],
+        "job_id": "mock_claim_policy_schedule.pdf_split"
+      }
+    },
+    "claim_form.pdf": {
+      "type": "claim_form",
+      "language": "en-IN",
+      "mode": "basic",
+      "pages": 1,
+      "sha256": "bfd07a09a1c453d1a0078167b695162b627c3008b93991a0b5e0805450062569",
+      "classify": {
+        "type": "claim_form",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: claim_form",
+        "job_id": "mock_claim_claim_form.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "claim_number": "CLM-99121",
+          "policy_number": "POL-2025-887766",
+          "insured_name": "Aditi Rao",
+          "diagnosis": "Dengue fever",
+          "admission_date": "2026-11-10",
+          "discharge_date": "2026-11-14",
+          "hospital": "Sunrise Hospital, Pune",
+          "claimed_amount": 124500,
+          "claim_items": [
+            {
+              "description": "Hospitalization and treatment charges",
+              "amount": 124500
+            }
+          ]
+        },
+        "annotations": {
+          "claim_number": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.64,
+                  0.08,
+                  0.89,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "policy_number": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.5,
+                  0.5,
+                  0.75,
+                  0.54
+                ]
+              }
+            ]
+          },
+          "insured_name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.1,
+                  0.3,
+                  0.35,
+                  0.34
+                ]
+              }
+            ]
+          },
+          "diagnosis": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.57,
+                  0.19,
+                  0.82,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "admission_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.42,
+                  0.34,
+                  0.67,
+                  0.38
+                ]
+              }
+            ]
+          },
+          "discharge_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.44,
+                  0.28,
+                  0.69,
+                  0.32
+                ]
+              }
+            ]
+          },
+          "hospital": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.61,
+                  0.37,
+                  0.86,
+                  0.41
+                ]
+              }
+            ]
+          },
+          "claimed_amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.41,
+                  0.27,
+                  0.66,
+                  0.31
+                ]
+              }
+            ]
+          },
+          "claim_items[0].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.09,
+                  0.23,
+                  0.34,
+                  0.27
+                ]
+              }
+            ]
+          },
+          "claim_items[0].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "claim_form.pdf",
+                "bbox_norm": [
+                  0.37,
+                  0.09,
+                  0.62,
+                  0.13
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "claim_form.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "claim_form.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0
+        },
+        "job_id": "mock_claim_claim_form.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 1,
+            "type": "claim_form"
+          }
+        ],
+        "job_id": "mock_claim_claim_form.pdf_split"
+      }
+    },
+    "medical_bill_1.pdf": {
+      "type": "medical_bill",
+      "language": "en-IN",
+      "mode": "basic",
+      "pages": 1,
+      "sha256": "fc22fd24c45816ac9d618446e3607bf1074ed09be5fb656af2b56b1889ee0d57",
+      "classify": {
+        "type": "medical_bill",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: medical_bill",
+        "job_id": "mock_claim_medical_bill_1.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "hospital": "Sunrise Hospital, Pune",
+          "patient_name": "Aditi Rao",
+          "bill_date": "2026-11-14",
+          "bill_number": "SB-2026-11451",
+          "items": [
+            {
+              "description": "Room rent (General ward)",
+              "quantity": 4,
+              "rate": 4500,
+              "amount": 18000
+            },
+            {
+              "description": "ICU charges",
+              "quantity": 1,
+              "rate": 9000,
+              "amount": 9000
+            },
+            {
+              "description": "Laboratory tests",
+              "quantity": 1,
+              "rate": 8200,
+              "amount": 8200
+            },
+            {
+              "description": "Medicines",
+              "quantity": 1,
+              "rate": 11500,
+              "amount": 11500
+            },
+            {
+              "description": "Doctor consultation",
+              "quantity": 4,
+              "rate": 1500,
+              "amount": 6000
+            },
+            {
+              "description": "Ambulance",
+              "quantity": 1,
+              "rate": 3000,
+              "amount": 3000
+            }
+          ],
+          "total_amount": 55800,
+          "discount": 0,
+          "net_payable": 55800
+        },
+        "annotations": {
+          "hospital": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.61,
+                  0.37,
+                  0.86,
+                  0.41
+                ]
+              }
+            ]
+          },
+          "patient_name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.52,
+                  0.44,
+                  0.77,
+                  0.48
+                ]
+              }
+            ]
+          },
+          "bill_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.53,
+                  0.51,
+                  0.78,
+                  0.55
+                ]
+              }
+            ]
+          },
+          "bill_number": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.15,
+                  0.6,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "items[0].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.21,
+                  0.58,
+                  0.25
+                ]
+              }
+            ]
+          },
+          "items[0].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.42,
+                  0.81,
+                  0.46
+                ]
+              }
+            ]
+          },
+          "items[0].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.54,
+                  0.38,
+                  0.79,
+                  0.42
+                ]
+              }
+            ]
+          },
+          "items[0].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.1,
+                  0.4,
+                  0.35,
+                  0.44
+                ]
+              }
+            ]
+          },
+          "items[1].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.55,
+                  0.25,
+                  0.8,
+                  0.29
+                ]
+              }
+            ]
+          },
+          "items[1].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.52,
+                  0.81,
+                  0.56
+                ]
+              }
+            ]
+          },
+          "items[1].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.09,
+                  0.42,
+                  0.13
+                ]
+              }
+            ]
+          },
+          "items[1].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.18,
+                  0.16,
+                  0.43,
+                  0.2
+                ]
+              }
+            ]
+          },
+          "items[2].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.29,
+                  0.42,
+                  0.33
+                ]
+              }
+            ]
+          },
+          "items[2].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.12,
+                  0.81,
+                  0.16
+                ]
+              }
+            ]
+          },
+          "items[2].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.4,
+                  0.3,
+                  0.65,
+                  0.34
+                ]
+              }
+            ]
+          },
+          "items[2].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.49,
+                  0.13,
+                  0.74,
+                  0.17
+                ]
+              }
+            ]
+          },
+          "items[3].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.62,
+                  0.54,
+                  0.87,
+                  0.58
+                ]
+              }
+            ]
+          },
+          "items[3].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.22,
+                  0.81,
+                  0.26
+                ]
+              }
+            ]
+          },
+          "items[3].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.63,
+                  0.51,
+                  0.88,
+                  0.55
+                ]
+              }
+            ]
+          },
+          "items[3].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.2,
+                  0.1,
+                  0.45,
+                  0.14
+                ]
+              }
+            ]
+          },
+          "items[4].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.24,
+                  0.08,
+                  0.49,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "items[4].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.32,
+                  0.81,
+                  0.36
+                ]
+              }
+            ]
+          },
+          "items[4].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.26,
+                  0.22,
+                  0.51,
+                  0.26
+                ]
+              }
+            ]
+          },
+          "items[4].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.28,
+                  0.36,
+                  0.53,
+                  0.4
+                ]
+              }
+            ]
+          },
+          "items[5].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.46,
+                  0.12,
+                  0.71,
+                  0.16
+                ]
+              }
+            ]
+          },
+          "items[5].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.21,
+                  0.58,
+                  0.25
+                ]
+              }
+            ]
+          },
+          "items[5].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.12,
+                  0.14,
+                  0.37,
+                  0.18
+                ]
+              }
+            ]
+          },
+          "items[5].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.59,
+                  0.33,
+                  0.84,
+                  0.37
+                ]
+              }
+            ]
+          },
+          "total_amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.34,
+                  0.48,
+                  0.59,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "discount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.52,
+                  0.24,
+                  0.77,
+                  0.28
+                ]
+              }
+            ]
+          },
+          "net_payable": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_1.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.05,
+                  0.6,
+                  0.09
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "medical_bill_1.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "medical_bill_1.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0
+        },
+        "job_id": "mock_claim_medical_bill_1.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 1,
+            "type": "medical_bill"
+          }
+        ],
+        "job_id": "mock_claim_medical_bill_1.pdf_split"
+      }
+    },
+    "medical_bill_2.pdf": {
+      "type": "medical_bill",
+      "language": "en-IN",
+      "mode": "basic",
+      "pages": 1,
+      "sha256": "0abe53c57309010ada4642843eefa19bdd70c60c0da1547b5661db2a4671f82a",
+      "classify": {
+        "type": "medical_bill",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: medical_bill",
+        "job_id": "mock_claim_medical_bill_2.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "hospital": "Sunrise Hospital, Pune",
+          "patient_name": "Aditi Rao",
+          "bill_date": "2026-11-14",
+          "bill_number": "SB-2026-11452",
+          "items": [
+            {
+              "description": "Room rent (General ward)",
+              "quantity": 4,
+              "rate": 4500,
+              "amount": 18000
+            },
+            {
+              "description": "ICU charges",
+              "quantity": 1,
+              "rate": 9000,
+              "amount": 9000
+            },
+            {
+              "description": "Laboratory tests",
+              "quantity": 1,
+              "rate": 8200,
+              "amount": 8200
+            },
+            {
+              "description": "Medicines",
+              "quantity": 1,
+              "rate": 11500,
+              "amount": 11500
+            },
+            {
+              "description": "Doctor consultation",
+              "quantity": 4,
+              "rate": 1500,
+              "amount": 6000
+            },
+            {
+              "description": "Ambulance",
+              "quantity": 1,
+              "rate": 3000,
+              "amount": 3000
+            }
+          ],
+          "total_amount": 55800,
+          "discount": 0,
+          "net_payable": 55800
+        },
+        "annotations": {
+          "hospital": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.61,
+                  0.37,
+                  0.86,
+                  0.41
+                ]
+              }
+            ]
+          },
+          "patient_name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.52,
+                  0.44,
+                  0.77,
+                  0.48
+                ]
+              }
+            ]
+          },
+          "bill_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.53,
+                  0.51,
+                  0.78,
+                  0.55
+                ]
+              }
+            ]
+          },
+          "bill_number": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.15,
+                  0.6,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "items[0].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.21,
+                  0.58,
+                  0.25
+                ]
+              }
+            ]
+          },
+          "items[0].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.42,
+                  0.81,
+                  0.46
+                ]
+              }
+            ]
+          },
+          "items[0].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.54,
+                  0.38,
+                  0.79,
+                  0.42
+                ]
+              }
+            ]
+          },
+          "items[0].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.1,
+                  0.4,
+                  0.35,
+                  0.44
+                ]
+              }
+            ]
+          },
+          "items[1].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.55,
+                  0.25,
+                  0.8,
+                  0.29
+                ]
+              }
+            ]
+          },
+          "items[1].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.52,
+                  0.81,
+                  0.56
+                ]
+              }
+            ]
+          },
+          "items[1].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.09,
+                  0.42,
+                  0.13
+                ]
+              }
+            ]
+          },
+          "items[1].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.18,
+                  0.16,
+                  0.43,
+                  0.2
+                ]
+              }
+            ]
+          },
+          "items[2].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.29,
+                  0.42,
+                  0.33
+                ]
+              }
+            ]
+          },
+          "items[2].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.12,
+                  0.81,
+                  0.16
+                ]
+              }
+            ]
+          },
+          "items[2].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.4,
+                  0.3,
+                  0.65,
+                  0.34
+                ]
+              }
+            ]
+          },
+          "items[2].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.49,
+                  0.13,
+                  0.74,
+                  0.17
+                ]
+              }
+            ]
+          },
+          "items[3].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.62,
+                  0.54,
+                  0.87,
+                  0.58
+                ]
+              }
+            ]
+          },
+          "items[3].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.22,
+                  0.81,
+                  0.26
+                ]
+              }
+            ]
+          },
+          "items[3].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.63,
+                  0.51,
+                  0.88,
+                  0.55
+                ]
+              }
+            ]
+          },
+          "items[3].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.2,
+                  0.1,
+                  0.45,
+                  0.14
+                ]
+              }
+            ]
+          },
+          "items[4].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.24,
+                  0.08,
+                  0.49,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "items[4].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.32,
+                  0.81,
+                  0.36
+                ]
+              }
+            ]
+          },
+          "items[4].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.26,
+                  0.22,
+                  0.51,
+                  0.26
+                ]
+              }
+            ]
+          },
+          "items[4].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.28,
+                  0.36,
+                  0.53,
+                  0.4
+                ]
+              }
+            ]
+          },
+          "items[5].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.46,
+                  0.12,
+                  0.71,
+                  0.16
+                ]
+              }
+            ]
+          },
+          "items[5].quantity": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.21,
+                  0.58,
+                  0.25
+                ]
+              }
+            ]
+          },
+          "items[5].rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.12,
+                  0.14,
+                  0.37,
+                  0.18
+                ]
+              }
+            ]
+          },
+          "items[5].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.59,
+                  0.33,
+                  0.84,
+                  0.37
+                ]
+              }
+            ]
+          },
+          "total_amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.34,
+                  0.48,
+                  0.59,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "discount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.52,
+                  0.24,
+                  0.77,
+                  0.28
+                ]
+              }
+            ]
+          },
+          "net_payable": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "medical_bill_2.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.05,
+                  0.6,
+                  0.09
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "medical_bill_2.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "medical_bill_2.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0
+        },
+        "job_id": "mock_claim_medical_bill_2.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 1,
+            "type": "medical_bill"
+          }
+        ],
+        "job_id": "mock_claim_medical_bill_2.pdf_split"
+      }
+    }
+  }
+}

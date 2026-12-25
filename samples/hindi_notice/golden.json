@@ -1,0 +1,41 @@
+{
+  "intake_date": "2026-12-24",
+  "expected_fields": {
+    "legal_notice_hi.png": {
+      "sender": "आशा फाइनेंस प्राइवेट लिमिटेड",
+      "recipient": "राजेश कुमार वर्मा",
+      "notice_date": "2026-12-10",
+      "subject": "ऋण चुकौती की मांग",
+      "demands[0]": "₹2,50,000 की बकाया राशि का भुगतान",
+      "demands[1]": "15 दिनों के भीतर भुगतान न करने पर विधिक कार्रवाई की जाएगी",
+      "deadline": "2026-12-25",
+      "amount_demanded": 250000
+    },
+    "court_order.pdf": {
+      "case_number": "Arbitration Case No. 118 of 2026",
+      "court": "Arbitral Tribunal, Bhopal",
+      "judge": "Sole Arbitrator Shri M. K. Joshi",
+      "order_date": "2026-12-05",
+      "parties[0].name": "Asha Finance Private Limited",
+      "parties[0].role": "Claimant",
+      "parties[1].name": "Rajesh Kumar Verma",
+      "parties[1].role": "Respondent",
+      "orders[0]": "Respondent directed to file reply within 30 days",
+      "orders[1]": "Interim stay on recovery proceedings until the next hearing",
+      "status": "pending",
+      "next_hearing_date": "2027-01-05"
+    }
+  },
+  "expected_flags": [
+    {
+      "rule_id": "LEG.NOT.01",
+      "severity": "critical",
+      "detail_contains": "2026-12-25"
+    },
+    {
+      "rule_id": "LEG.ORD.01",
+      "severity": "info",
+      "detail_contains": "2027-01-05"
+    }
+  ]
+}

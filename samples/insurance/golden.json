@@ -1,0 +1,200 @@
+{
+  "intake_date": "2026-12-24",
+  "expected_fields": {
+    "policy_schedule.pdf": {
+      "policy_number": "POL-2025-887766",
+      "insured_name": "Aditi Rao",
+      "insurer": "Suraksha Health Insurance Co. Ltd.",
+      "sum_insured": 500000,
+      "premium": 22400,
+      "policy_start_date": "2026-10-25",
+      "policy_end_date": "2027-10-24",
+      "term_years": 1,
+      "clauses[0].clause_id": "C1",
+      "clauses[0].category": "coverage",
+      "clauses[0].title": "In-patient hospitalization",
+      "clauses[0].text": "In-patient hospitalization expenses are covered up to the sum insured",
+      "clauses[0].limit_amount_or_period": "",
+      "clauses[1].clause_id": "C2",
+      "clauses[1].category": "limit",
+      "clauses[1].title": "Room rent",
+      "clauses[1].text": "Room rent is limited to INR 5,000 per day",
+      "clauses[1].limit_amount_or_period": "5000 per day",
+      "clauses[2].clause_id": "C3",
+      "clauses[2].category": "limit",
+      "clauses[2].title": "ICU charges",
+      "clauses[2].text": "ICU charges are limited to INR 10,000 per day",
+      "clauses[2].limit_amount_or_period": "10000 per day",
+      "clauses[3].clause_id": "C4",
+      "clauses[3].category": "waiting_period",
+      "clauses[3].title": "Initial waiting period",
+      "clauses[3].text": "30 days from policy inception; no claim except for accidents",
+      "clauses[3].limit_amount_or_period": "30 days",
+      "clauses[4].clause_id": "C5",
+      "clauses[4].category": "waiting_period",
+      "clauses[4].title": "Vector-borne diseases",
+      "clauses[4].text": "24 months waiting for vector-borne diseases including dengue and malaria",
+      "clauses[4].limit_amount_or_period": "24 months",
+      "clauses[5].clause_id": "C6",
+      "clauses[5].category": "exclusion",
+      "clauses[5].title": "Cosmetic surgery",
+      "clauses[5].text": "Cosmetic or aesthetic treatments are not covered",
+      "clauses[5].limit_amount_or_period": "",
+      "clauses[6].clause_id": "C7",
+      "clauses[6].category": "condition",
+      "clauses[6].title": "Cashless pre-authorization",
+      "clauses[6].text": "Cashless admission requires pre-authorization 48 hours before planned admission",
+      "clauses[6].limit_amount_or_period": "",
+      "clauses[7].clause_id": "C8",
+      "clauses[7].category": "limit",
+      "clauses[7].title": "Ambulance",
+      "clauses[7].text": "Ambulance charges are limited to INR 2,500 per claim",
+      "clauses[7].limit_amount_or_period": "2500 per claim"
+    },
+    "claim_form.pdf": {
+      "claim_number": "CLM-99121",
+      "policy_number": "POL-2025-887766",
+      "insured_name": "Aditi Rao",
+      "diagnosis": "Dengue fever",
+      "admission_date": "2026-11-10",
+      "discharge_date": "2026-11-14",
+      "hospital": "Sunrise Hospital, Pune",
+      "claimed_amount": 124500,
+      "claim_items[0].description": "Hospitalization and treatment charges",
+      "claim_items[0].amount": 124500
+    },
+    "medical_bill_1.pdf": {
+      "hospital": "Sunrise Hospital, Pune",
+      "patient_name": "Aditi Rao",
+      "bill_date": "2026-11-14",
+      "bill_number": "SB-2026-11451",
+      "items[0].description": "Room rent (General ward)",
+      "items[0].quantity": 4,
+      "items[0].rate": 4500,
+      "items[0].amount": 18000,
+      "items[1].description": "ICU charges",
+      "items[1].quantity": 1,
+      "items[1].rate": 9000,
+      "items[1].amount": 9000,
+      "items[2].description": "Laboratory tests",
+      "items[2].quantity": 1,
+      "items[2].rate": 8200,
+      "items[2].amount": 8200,
+      "items[3].description": "Medicines",
+      "items[3].quantity": 1,
+      "items[3].rate": 11500,
+      "items[3].amount": 11500,
+      "items[4].description": "Doctor consultation",
+      "items[4].quantity": 4,
+      "items[4].rate": 1500,
+      "items[4].amount": 6000,
+      "items[5].description": "Ambulance",
+      "items[5].quantity": 1,
+      "items[5].rate": 3000,
+      "items[5].amount": 3000,
+      "total_amount": 55800,
+      "discount": 0,
+      "net_payable": 55800
+    },
+    "medical_bill_2.pdf": {
+      "hospital": "Sunrise Hospital, Pune",
+      "patient_name": "Aditi Rao",
+      "bill_date": "2026-11-14",
+      "bill_number": "SB-2026-11452",
+      "items[0].description": "Room rent (General ward)",
+      "items[0].quantity": 4,
+      "items[0].rate": 4500,
+      "items[0].amount": 18000,
+      "items[1].description": "ICU charges",
+      "items[1].quantity": 1,
+      "items[1].rate": 9000,
+      "items[1].amount": 9000,
+      "items[2].description": "Laboratory tests",
+      "items[2].quantity": 1,
+      "items[2].rate": 8200,
+      "items[2].amount": 8200,
+      "items[3].description": "Medicines",
+      "items[3].quantity": 1,
+      "items[3].rate": 11500,
+      "items[3].amount": 11500,
+      "items[4].description": "Doctor consultation",
+      "items[4].quantity": 4,
+      "items[4].rate": 1500,
+      "items[4].amount": 6000,
+      "items[5].description": "Ambulance",
+      "items[5].quantity": 1,
+      "items[5].rate": 3000,
+      "items[5].amount": 3000,
+      "total_amount": 55800,
+      "discount": 0,
+      "net_payable": 55800
+    }
+  },
+  "expected_flags": [
+    {
+      "rule_id": "INS.CLM.02",
+      "severity": "critical",
+      "detail_contains": "SB-2026-11451"
+    },
+    {
+      "rule_id": "INS.CLM.02",
+      "severity": "critical",
+      "detail_contains": "SB-2026-11452"
+    },
+    {
+      "rule_id": "INS.CLM.04",
+      "severity": "critical",
+      "detail_contains": "SB-2026-11451"
+    },
+    {
+      "rule_id": "INS.CLM.03",
+      "severity": "warn",
+      "detail_contains": "124500"
+    },
+    {
+      "rule_id": "INS.CLM.07",
+      "severity": "critical",
+      "detail_contains": "30 days"
+    },
+    {
+      "rule_id": "INS.CLM.07",
+      "severity": "critical",
+      "detail_contains": "24 months"
+    },
+    {
+      "rule_id": "INS.CLM.09",
+      "severity": "warn",
+      "detail_contains": "ambulance"
+    },
+    {
+      "rule_id": "INS.CLM.10",
+      "severity": "warn",
+      "detail_contains": "SB-2026-11451 Laboratory tests"
+    },
+    {
+      "rule_id": "INS.CLM.10",
+      "severity": "warn",
+      "detail_contains": "SB-2026-11451 Medicines"
+    },
+    {
+      "rule_id": "INS.CLM.10",
+      "severity": "warn",
+      "detail_contains": "SB-2026-11451 Ambulance"
+    },
+    {
+      "rule_id": "INS.CLM.10",
+      "severity": "warn",
+      "detail_contains": "SB-2026-11452 Laboratory tests"
+    },
+    {
+      "rule_id": "INS.CLM.10",
+      "severity": "warn",
+      "detail_contains": "SB-2026-11452 Medicines"
+    },
+    {
+      "rule_id": "INS.CLM.10",
+      "severity": "warn",
+      "detail_contains": "SB-2026-11452 Ambulance"
+    }
+  ]
+}

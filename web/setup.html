@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Host Setup Guide — Pramaan (प्रमाण)</title>
+  <meta name="description" content="Step-by-step interactive setup guide to run Pramaan locally on your computer with screenshots, copyable commands, and an interactive progress slide bar.">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/setup.css">
+</head>
+<body class="setup-body plus-grid">
+  <div class="setup-glow" aria-hidden="true"></div>
+
+  <!-- Shared Floating Pill Navbar -->
+  <header class="nav-wrap">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark">प्र</span>
+        <span class="brand-text">
+          <span class="brand-name">Pramaan</span>
+          <span class="brand-sub">प्रमाण · evidence AI</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-direct" href="index.html">Main Page</a></li>
+        <li><a class="nav-direct" href="docs.html">Docs</a></li>
+        <li><a class="nav-direct active" href="setup.html">Local Setup</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Toggle language">
+          <span class="flag-dot" aria-hidden="true"></span>
+          <span class="lang-label">English (EN)</span>
+        </button>
+        <a class="btn-pill btn-pill-dark btn-pill-sm" href="docs.html">
+          <span>Read Docs</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span class="brand-link">
+          <span class="brand-mark">प्र</span>
+          <span class="brand-text"><span class="brand-name">Pramaan</span></span>
+        </span>
+        <button type="button" id="drawer-close" class="nav-burger" style="display:inline-flex" aria-label="Close menu">✕</button>
+      </div>
+      <a href="index.html">Main Page <span>→</span></a>
+      <a href="docs.html">Documentation Portal <span>→</span></a>
+      <a href="setup.html" class="active">Local Host Setup Guide <span>→</span></a>
+      <a href="http://127.0.0.1:4310/app.html" target="_blank" rel="noopener">Open Localhost App <span>↗</span></a>
+    </div>
+  </div>
+
+  <!-- Main Single-Step Wizard -->
+  <main class="setup-main">
+    <div class="setup-container">
+      <header class="setup-header">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Interactive Local Setup · Zero Dependencies</span>
+        <h1>Set Up Pramaan on Your Computer</h1>
+        <p>Follow one clear step at a time with screenshots and copy-ready commands. Run completely free in offline Mock Mode — no API key or credits needed.</p>
+      </header>
+
+      <!-- Centered Interactive Progress Slide Bar -->
+      <section class="progress-hub" aria-label="Setup progress slider">
+        <div class="progress-meta">
+          <span class="progress-status" id="progress-status">Step 1 of 8 — Node &amp; Git</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="progress-pct" id="progress-pct">0%</span>
+            <button type="button" class="progress-reset" id="progress-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="progress-slider-wrap">
+          <div class="progress-track-bg" aria-hidden="true">
+            <div class="progress-track-fill" id="progress-fill"></div>
+          </div>
+          <input
+            type="range"
+            id="progress-range"
+            class="progress-range"
+            min="1"
+            max="8"
+            step="1"
+            value="1"
+            aria-label="Jump to setup step"
+          >
+        </div>
+
+        <div class="step-dots" id="step-dots"></div>
+      </section>
+
+      <!-- Single Active Step Card -->
+      <article class="step-stage" id="step-stage" aria-live="polite"></article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border-top:0">
+        <span>© 2026 Pramaan (प्रमाण) · Local Host Setup Guide</span>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <a href="index.html" style="color:#C4B5FD">Main Page</a>
+          <a href="docs.html" style="color:#C4B5FD">Documentation</a>
+          <a href="https://github.com/chauhanaman41/Parmaan" target="_blank" rel="noopener" style="color:#C4B5FD">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/setup.js"></script>
+</body>
+</html>

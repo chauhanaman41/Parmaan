@@ -1,0 +1,479 @@
+{
+  "intake_date": "2026-12-24",
+  "documents": {
+    "legal_notice_hi.png": {
+      "type": "legal_notice",
+      "language": "hi-IN",
+      "mode": "basic",
+      "pages": 1,
+      "sha256": "92b90234aa719d542106da1cfa1a706e1a6313a66f29e130198e934d5ad27bbb",
+      "classify": {
+        "type": "legal_notice",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: legal_notice",
+        "job_id": "mock_hindi_notice_legal_notice_hi.png_classify"
+      },
+      "extract": {
+        "result": {
+          "sender": "आशा फाइनेंस प्राइवेट लिमिटेड",
+          "recipient": "राजेश कुमार वर्मा",
+          "notice_date": "2026-12-10",
+          "subject": "ऋण चुकौती की मांग",
+          "demands": [
+            "₹2,50,000 की बकाया राशि का भुगतान",
+            "15 दिनों के भीतर भुगतान न करने पर विधिक कार्रवाई की जाएगी"
+          ],
+          "deadline": "2026-12-25",
+          "amount_demanded": 250000
+        },
+        "annotations": {
+          "sender": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "legal_notice_hi.png",
+                "bbox_norm": [
+                  0.49,
+                  0.13,
+                  0.74,
+                  0.17
+                ]
+              }
+            ]
+          },
+          "recipient": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "legal_notice_hi.png",
+                "bbox_norm": [
+                  0.48,
+                  0.46,
+                  0.73,
+                  0.5
+                ]
+              }
+            ]
+          },
+          "notice_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "legal_notice_hi.png",
+                "bbox_norm": [
+                  0.46,
+                  0.42,
+                  0.71,
+                  0.46
+                ]
+              }
+            ]
+          },
+          "subject": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "legal_notice_hi.png",
+                "bbox_norm": [
+                  0.21,
+                  0.07,
+                  0.46,
+                  0.11
+                ]
+              }
+            ]
+          },
+          "demands[0]": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "legal_notice_hi.png",
+                "bbox_norm": [
+                  0.18,
+                  0.16,
+                  0.43,
+                  0.2
+                ]
+              }
+            ]
+          },
+          "demands[1]": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "legal_notice_hi.png",
+                "bbox_norm": [
+                  0.49,
+                  0.33,
+                  0.74,
+                  0.37
+                ]
+              }
+            ]
+          },
+          "deadline": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "legal_notice_hi.png",
+                "bbox_norm": [
+                  0.3,
+                  0.5,
+                  0.55,
+                  0.54
+                ]
+              }
+            ]
+          },
+          "amount_demanded": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "legal_notice_hi.png",
+                "bbox_norm": [
+                  0.26,
+                  0.32,
+                  0.51,
+                  0.36
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "legal_notice_hi.png"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "legal_notice_hi.png"
+          }
+        ],
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0
+        },
+        "job_id": "mock_hindi_notice_legal_notice_hi.png_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 1,
+            "type": "legal_notice"
+          }
+        ],
+        "job_id": "mock_hindi_notice_legal_notice_hi.png_split"
+      },
+      "parse": {
+        "markdown": "# Legal Notice — ऋण चुकौती की मांग\nFrom: आशा फाइनेंस प्राइवेट लिमिटेड · To: राजेश कुमार वर्मा · Date: 2026-12-10\nDemand: ₹2,50,000 की बकाया राशि का भुगतान\nDemand: 15 दिनों के भीतर भुगतान न करने पर विधिक कार्रवाई की जाएगी\nDeadline: 2026-12-25 · Amount: 250000",
+        "pages": [
+          {
+            "page": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "# Legal Notice — ऋण चुकौती की मांग\nFrom: आशा फाइनेंस प्राइवेट लिमिटेड · To: राजेश कुमार वर्मा · Date: 2026-12-10\nDemand: ₹2,50,000 की बकाया राशि का भुगतान\nDemand: 15 दिनों के भीतर भुगतान न करने पर विधिक कार्रवाई की जाएगी\nDeadline: 2026-12-25 · Amount: 250000"
+              }
+            ]
+          }
+        ],
+        "job_id": "mock_hindi_notice_legal_notice_hi.png_parse"
+      }
+    },
+    "court_order.pdf": {
+      "type": "court_order",
+      "language": "en-IN",
+      "mode": "advanced",
+      "pages": 2,
+      "sha256": "28e174f5a4ee526ea9bedcdf210a58660b4e39fb5356b26e6eda632372c3831d",
+      "classify": {
+        "type": "court_order",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: court_order",
+        "job_id": "mock_hindi_notice_court_order.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "case_number": "Arbitration Case No. 118 of 2026",
+          "court": "Arbitral Tribunal, Bhopal",
+          "judge": "Sole Arbitrator Shri M. K. Joshi",
+          "order_date": "2026-12-05",
+          "parties": [
+            {
+              "name": "Asha Finance Private Limited",
+              "role": "Claimant"
+            },
+            {
+              "name": "Rajesh Kumar Verma",
+              "role": "Respondent"
+            }
+          ],
+          "orders": [
+            "Respondent directed to file reply within 30 days",
+            "Interim stay on recovery proceedings until the next hearing"
+          ],
+          "status": "pending",
+          "next_hearing_date": "2027-01-05"
+        },
+        "annotations": {
+          "case_number": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.41,
+                  0.47,
+                  0.66,
+                  0.51
+                ]
+              }
+            ]
+          },
+          "court": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.4,
+                  0.3,
+                  0.65,
+                  0.34
+                ]
+              }
+            ]
+          },
+          "judge": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.41,
+                  0.17,
+                  0.66,
+                  0.21
+                ]
+              }
+            ]
+          },
+          "order_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.14,
+                  0.48,
+                  0.39,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "parties[0].name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.42,
+                  0.54,
+                  0.67,
+                  0.58
+                ]
+              }
+            ]
+          },
+          "parties[0].role": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.28,
+                  0.06,
+                  0.53,
+                  0.1
+                ]
+              }
+            ]
+          },
+          "parties[1].name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.05,
+                  0.25,
+                  0.3,
+                  0.29
+                ]
+              }
+            ]
+          },
+          "parties[1].role": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.51,
+                  0.27,
+                  0.76,
+                  0.31
+                ]
+              }
+            ]
+          },
+          "orders[0]": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.46,
+                  0.42,
+                  0.71,
+                  0.46
+                ]
+              }
+            ]
+          },
+          "orders[1]": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.09,
+                  0.42,
+                  0.13
+                ]
+              }
+            ]
+          },
+          "status": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.2,
+                  0.1,
+                  0.45,
+                  0.14
+                ]
+              }
+            ]
+          },
+          "next_hearing_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "court_order.pdf",
+                "bbox_norm": [
+                  0.59,
+                  0.33,
+                  0.84,
+                  0.37
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "court_order.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "court_order.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 2,
+          "pages_processed": 2,
+          "pages_succeeded": 2,
+          "pages_failed": 0
+        },
+        "job_id": "mock_hindi_notice_court_order.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 2,
+            "type": "court_order"
+          }
+        ],
+        "job_id": "mock_hindi_notice_court_order.pdf_split"
+      },
+      "parse": {
+        "markdown": "# Court Order — Arbitration Case No. 118 of 2026\nArbitral Tribunal, Bhopal · Sole Arbitrator Shri M. K. Joshi · 2026-12-05\nClaimant: Asha Finance Private Limited\nRespondent: Rajesh Kumar Verma\nOrder: Respondent directed to file reply within 30 days\nOrder: Interim stay on recovery proceedings until the next hearing\nStatus: pending · Next hearing: 2027-01-05",
+        "pages": [
+          {
+            "page": 1,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "# Court Order — Arbitration Case No. 118 of 2026\nArbitral Tribunal, Bhopal · Sole Arbitrator Shri M. K. Joshi · 2026-12-05\nClaimant: Asha Finance Private Limited\nRespondent: Rajesh Kumar Verma\nOrder: Respondent directed to file reply within 30 days\nOrder: Interim stay on recovery proceedings until the next hearing\nStatus: pending · Next hearing: 2027-01-05"
+              }
+            ]
+          }
+        ],
+        "job_id": "mock_hindi_notice_court_order.pdf_parse"
+      }
+    }
+  }
+}

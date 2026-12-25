@@ -1,0 +1,3746 @@
+{
+  "intake_date": "2026-12-24",
+  "documents": {
+    "loan_application.pdf": {
+      "type": "loan_application",
+      "language": "en-IN",
+      "mode": "basic",
+      "pages": 1,
+      "sha256": "cfa271f64be42fd53fc46eab8e0ea874691d333357779f2d79bb9c065a662ecf",
+      "classify": {
+        "type": "loan_application",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: loan_application",
+        "job_id": "mock_loan_loan_application.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "applicant_name": "Ramesh Kumar Sharma",
+          "pan": "ABCPS1234F",
+          "dob": "1988-04-12",
+          "loan_amount": 1800000,
+          "purpose": "home_purchase",
+          "monthly_income": 95000,
+          "employer": "TechNova Solutions Pvt Ltd",
+          "declared_emis": 12500,
+          "application_date": "2026-12-15"
+        },
+        "annotations": {
+          "applicant_name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "loan_application.pdf",
+                "bbox_norm": [
+                  0.32,
+                  0.14,
+                  0.57,
+                  0.18
+                ]
+              }
+            ]
+          },
+          "pan": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "loan_application.pdf",
+                "bbox_norm": [
+                  0.27,
+                  0.29,
+                  0.52,
+                  0.33
+                ]
+              }
+            ]
+          },
+          "dob": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "loan_application.pdf",
+                "bbox_norm": [
+                  0.41,
+                  0.07,
+                  0.66,
+                  0.11
+                ]
+              }
+            ]
+          },
+          "loan_amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "loan_application.pdf",
+                "bbox_norm": [
+                  0.46,
+                  0.12,
+                  0.71,
+                  0.16
+                ]
+              }
+            ]
+          },
+          "purpose": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "loan_application.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.15,
+                  0.6,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "monthly_income": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "loan_application.pdf",
+                "bbox_norm": [
+                  0.47,
+                  0.39,
+                  0.72,
+                  0.43
+                ]
+              }
+            ]
+          },
+          "employer": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "loan_application.pdf",
+                "bbox_norm": [
+                  0.19,
+                  0.23,
+                  0.44,
+                  0.27
+                ]
+              }
+            ]
+          },
+          "declared_emis": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "loan_application.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.32,
+                  0.81,
+                  0.36
+                ]
+              }
+            ]
+          },
+          "application_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "loan_application.pdf",
+                "bbox_norm": [
+                  0.24,
+                  0.48,
+                  0.49,
+                  0.52
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "loan_application.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "loan_application.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0
+        },
+        "job_id": "mock_loan_loan_application.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 1,
+            "type": "loan_application"
+          }
+        ],
+        "job_id": "mock_loan_loan_application.pdf_split"
+      }
+    },
+    "pan_card.pdf": {
+      "type": "pan_card",
+      "language": "en-IN",
+      "mode": "basic",
+      "pages": 1,
+      "sha256": "f496908d8e5fa45152fb6bbb14f62594f6ea5221db92df757e7ea4415b28bb2a",
+      "classify": {
+        "type": "pan_card",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: pan_card",
+        "job_id": "mock_loan_pan_card.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "pan": "ABCPS1234F",
+          "name": "Ramesh Kumar Sharma",
+          "father_name": "Suresh Sharma",
+          "dob": "1988-04-12"
+        },
+        "annotations": {
+          "pan": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "pan_card.pdf",
+                "bbox_norm": [
+                  0.27,
+                  0.29,
+                  0.52,
+                  0.33
+                ]
+              }
+            ]
+          },
+          "name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "pan_card.pdf",
+                "bbox_norm": [
+                  0.21,
+                  0.47,
+                  0.46,
+                  0.51
+                ]
+              }
+            ]
+          },
+          "father_name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "pan_card.pdf",
+                "bbox_norm": [
+                  0.09,
+                  0.53,
+                  0.34,
+                  0.57
+                ]
+              }
+            ]
+          },
+          "dob": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "pan_card.pdf",
+                "bbox_norm": [
+                  0.41,
+                  0.07,
+                  0.66,
+                  0.11
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "pan_card.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "pan_card.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0
+        },
+        "job_id": "mock_loan_pan_card.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 1,
+            "type": "pan_card"
+          }
+        ],
+        "job_id": "mock_loan_pan_card.pdf_split"
+      }
+    },
+    "bank_statement.pdf": {
+      "type": "bank_statement",
+      "language": "en-IN",
+      "mode": "advanced",
+      "pages": 2,
+      "sha256": "f46db9c8c1eb54dc13ed1119999b78f3fe43444ef8b02b2165bd02923cc642e7",
+      "classify": {
+        "type": "bank_statement",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: bank_statement",
+        "job_id": "mock_loan_bank_statement.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "account_holder": "Ramesh Kumar Sharma",
+          "account_number": "50100234567890",
+          "bank_name": "HDFC Bank",
+          "period_from": "2026-06-01",
+          "period_to": "2026-11-30",
+          "opening_balance": 84320.5,
+          "closing_balance": 646980.5,
+          "transactions": [
+            {
+              "date": "2026-06-02",
+              "description": "Salary Credit - TechNova Solutions",
+              "type": "credit",
+              "amount": 95000,
+              "category": "salary"
+            },
+            {
+              "date": "2026-06-05",
+              "description": "HDFC Home Loan EMI",
+              "type": "debit",
+              "amount": 12500,
+              "category": "emi"
+            },
+            {
+              "date": "2026-06-06",
+              "description": "Rent Transfer - Sunshine Residency",
+              "type": "debit",
+              "amount": 18000,
+              "category": "rent"
+            },
+            {
+              "date": "2026-06-15",
+              "description": "UPI - Grocery Mart",
+              "type": "debit",
+              "amount": 4200,
+              "category": "other"
+            },
+            {
+              "date": "2026-06-25",
+              "description": "Cash Withdrawal ATM",
+              "type": "debit",
+              "amount": 10000,
+              "category": "cash"
+            },
+            {
+              "date": "2026-07-02",
+              "description": "Salary Credit - TechNova Solutions",
+              "type": "credit",
+              "amount": 95000,
+              "category": "salary"
+            },
+            {
+              "date": "2026-07-05",
+              "description": "HDFC Home Loan EMI",
+              "type": "debit",
+              "amount": 12500,
+              "category": "emi"
+            },
+            {
+              "date": "2026-07-06",
+              "description": "Rent Transfer - Sunshine Residency",
+              "type": "debit",
+              "amount": 18000,
+              "category": "rent"
+            },
+            {
+              "date": "2026-07-22",
+              "description": "Cheque Return Charges",
+              "type": "debit",
+              "amount": 590,
+              "category": "fee"
+            },
+            {
+              "date": "2026-07-28",
+              "description": "UPI - Electricity Bill",
+              "type": "debit",
+              "amount": 2450,
+              "category": "other"
+            },
+            {
+              "date": "2026-08-02",
+              "description": "Salary Credit - TechNova Solutions",
+              "type": "credit",
+              "amount": 95000,
+              "category": "salary"
+            },
+            {
+              "date": "2026-08-05",
+              "description": "HDFC Home Loan EMI",
+              "type": "debit",
+              "amount": 12500,
+              "category": "emi"
+            },
+            {
+              "date": "2026-08-06",
+              "description": "Rent Transfer - Sunshine Residency",
+              "type": "debit",
+              "amount": 18000,
+              "category": "rent"
+            },
+            {
+              "date": "2026-08-15",
+              "description": "NEFT - Suresh Sharma (Gift)",
+              "type": "credit",
+              "amount": 250000,
+              "category": "transfer"
+            },
+            {
+              "date": "2026-08-20",
+              "description": "Cash Withdrawal ATM",
+              "type": "debit",
+              "amount": 15000,
+              "category": "cash"
+            },
+            {
+              "date": "2026-09-02",
+              "description": "Salary Credit - TechNova Solutions",
+              "type": "credit",
+              "amount": 95000,
+              "category": "salary"
+            },
+            {
+              "date": "2026-09-05",
+              "description": "HDFC Home Loan EMI",
+              "type": "debit",
+              "amount": 12500,
+              "category": "emi"
+            },
+            {
+              "date": "2026-09-06",
+              "description": "Rent Transfer - Sunshine Residency",
+              "type": "debit",
+              "amount": 18000,
+              "category": "rent"
+            },
+            {
+              "date": "2026-09-18",
+              "description": "UPI - School Fees",
+              "type": "debit",
+              "amount": 8500,
+              "category": "other"
+            },
+            {
+              "date": "2026-10-02",
+              "description": "Salary Credit - TechNova Solutions",
+              "type": "credit",
+              "amount": 95000,
+              "category": "salary"
+            },
+            {
+              "date": "2026-10-05",
+              "description": "HDFC Home Loan EMI",
+              "type": "debit",
+              "amount": 12500,
+              "category": "emi"
+            },
+            {
+              "date": "2026-10-06",
+              "description": "Rent Transfer - Sunshine Residency",
+              "type": "debit",
+              "amount": 18000,
+              "category": "rent"
+            },
+            {
+              "date": "2026-10-15",
+              "description": "Mutual Fund SIP",
+              "type": "debit",
+              "amount": 10000,
+              "category": "other"
+            },
+            {
+              "date": "2026-10-25",
+              "description": "Cash Withdrawal ATM",
+              "type": "debit",
+              "amount": 8000,
+              "category": "cash"
+            },
+            {
+              "date": "2026-11-02",
+              "description": "Salary Credit - TechNova Solutions",
+              "type": "credit",
+              "amount": 95000,
+              "category": "salary"
+            },
+            {
+              "date": "2026-11-05",
+              "description": "HDFC Home Loan EMI",
+              "type": "debit",
+              "amount": 12500,
+              "category": "emi"
+            },
+            {
+              "date": "2026-11-06",
+              "description": "Rent Transfer - Sunshine Residency",
+              "type": "debit",
+              "amount": 18000,
+              "category": "rent"
+            },
+            {
+              "date": "2026-11-20",
+              "description": "UPI - Credit Card Bill",
+              "type": "debit",
+              "amount": 15600,
+              "category": "other"
+            }
+          ]
+        },
+        "annotations": {
+          "account_holder": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.43,
+                  0.31,
+                  0.68,
+                  0.35
+                ]
+              }
+            ]
+          },
+          "account_number": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.58,
+                  0.26,
+                  0.83,
+                  0.3
+                ]
+              }
+            ]
+          },
+          "bank_name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.16,
+                  0.22,
+                  0.41,
+                  0.26
+                ]
+              }
+            ]
+          },
+          "period_from": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.29,
+                  0.33,
+                  0.54,
+                  0.37
+                ]
+              }
+            ]
+          },
+          "period_to": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.36,
+                  0.52,
+                  0.61,
+                  0.56
+                ]
+              }
+            ]
+          },
+          "opening_balance": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.47,
+                  0.09,
+                  0.72,
+                  0.13
+                ]
+              }
+            ]
+          },
+          "closing_balance": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.44,
+                  0.18,
+                  0.69,
+                  0.22
+                ]
+              }
+            ]
+          },
+          "transactions[0].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.47,
+                  0.19,
+                  0.72,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "transactions[0].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.27,
+                  0.19,
+                  0.52,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "transactions[0].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.26,
+                  0.12,
+                  0.51,
+                  0.16
+                ]
+              }
+            ]
+          },
+          "transactions[0].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.44,
+                  0.08,
+                  0.69,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "transactions[0].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.35,
+                  0.7,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "transactions[1].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.1,
+                  0.4,
+                  0.35,
+                  0.44
+                ]
+              }
+            ]
+          },
+          "transactions[1].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.49,
+                  0.23,
+                  0.74,
+                  0.27
+                ]
+              }
+            ]
+          },
+          "transactions[1].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.49,
+                  0.33,
+                  0.74,
+                  0.37
+                ]
+              }
+            ]
+          },
+          "transactions[1].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.15,
+                  0.05,
+                  0.4,
+                  0.09
+                ]
+              }
+            ]
+          },
+          "transactions[1].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.45,
+                  0.7,
+                  0.49
+                ]
+              }
+            ]
+          },
+          "transactions[2].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.11,
+                  0.58,
+                  0.15
+                ]
+              }
+            ]
+          },
+          "transactions[2].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.34,
+                  0.48,
+                  0.59,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "transactions[2].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.12,
+                  0.54,
+                  0.37,
+                  0.58
+                ]
+              }
+            ]
+          },
+          "transactions[2].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.23,
+                  0.31,
+                  0.48,
+                  0.35
+                ]
+              }
+            ]
+          },
+          "transactions[2].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.05,
+                  0.7,
+                  0.09
+                ]
+              }
+            ]
+          },
+          "transactions[3].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.32,
+                  0.81,
+                  0.36
+                ]
+              }
+            ]
+          },
+          "transactions[3].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.52,
+                  0.81,
+                  0.56
+                ]
+              }
+            ]
+          },
+          "transactions[3].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.25,
+                  0.6,
+                  0.29
+                ]
+              }
+            ]
+          },
+          "transactions[3].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.54,
+                  0.28,
+                  0.79,
+                  0.32
+                ]
+              }
+            ]
+          },
+          "transactions[3].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.15,
+                  0.7,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "transactions[4].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.19,
+                  0.53,
+                  0.44,
+                  0.57
+                ]
+              }
+            ]
+          },
+          "transactions[4].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.18,
+                  0.06,
+                  0.43,
+                  0.1
+                ]
+              }
+            ]
+          },
+          "transactions[4].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.21,
+                  0.17,
+                  0.46,
+                  0.21
+                ]
+              }
+            ]
+          },
+          "transactions[4].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.25,
+                  0.25,
+                  0.5,
+                  0.29
+                ]
+              }
+            ]
+          },
+          "transactions[4].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.25,
+                  0.7,
+                  0.29
+                ]
+              }
+            ]
+          },
+          "transactions[5].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.05,
+                  0.45,
+                  0.3,
+                  0.49
+                ]
+              }
+            ]
+          },
+          "transactions[5].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.63,
+                  0.31,
+                  0.88,
+                  0.35
+                ]
+              }
+            ]
+          },
+          "transactions[5].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.44,
+                  0.38,
+                  0.69,
+                  0.42
+                ]
+              }
+            ]
+          },
+          "transactions[5].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.51,
+                  0.58,
+                  0.55
+                ]
+              }
+            ]
+          },
+          "transactions[5].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.35,
+                  0.7,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "transactions[6].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.28,
+                  0.16,
+                  0.53,
+                  0.2
+                ]
+              }
+            ]
+          },
+          "transactions[6].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.25,
+                  0.35,
+                  0.5,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "transactions[6].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.07,
+                  0.09,
+                  0.32,
+                  0.13
+                ]
+              }
+            ]
+          },
+          "transactions[6].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.64,
+                  0.48,
+                  0.89,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "transactions[6].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.22,
+                  0.24,
+                  0.47,
+                  0.28
+                ]
+              }
+            ]
+          },
+          "transactions[7].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.51,
+                  0.37,
+                  0.76,
+                  0.41
+                ]
+              }
+            ]
+          },
+          "transactions[7].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.47,
+                  0.39,
+                  0.72,
+                  0.43
+                ]
+              }
+            ]
+          },
+          "transactions[7].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.3,
+                  0.3,
+                  0.55,
+                  0.34
+                ]
+              }
+            ]
+          },
+          "transactions[7].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.45,
+                  0.6,
+                  0.49
+                ]
+              }
+            ]
+          },
+          "transactions[7].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.22,
+                  0.34,
+                  0.47,
+                  0.38
+                ]
+              }
+            ]
+          },
+          "transactions[8].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.14,
+                  0.08,
+                  0.39,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "transactions[8].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.32,
+                  0.14,
+                  0.57,
+                  0.18
+                ]
+              }
+            ]
+          },
+          "transactions[8].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.53,
+                  0.51,
+                  0.78,
+                  0.55
+                ]
+              }
+            ]
+          },
+          "transactions[8].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.43,
+                  0.21,
+                  0.68,
+                  0.25
+                ]
+              }
+            ]
+          },
+          "transactions[8].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.22,
+                  0.44,
+                  0.47,
+                  0.48
+                ]
+              }
+            ]
+          },
+          "transactions[9].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.37,
+                  0.29,
+                  0.62,
+                  0.33
+                ]
+              }
+            ]
+          },
+          "transactions[9].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.54,
+                  0.18,
+                  0.79,
+                  0.22
+                ]
+              }
+            ]
+          },
+          "transactions[9].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.39,
+                  0.43,
+                  0.64,
+                  0.47
+                ]
+              }
+            ]
+          },
+          "transactions[9].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.14,
+                  0.18,
+                  0.39,
+                  0.22
+                ]
+              }
+            ]
+          },
+          "transactions[9].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.22,
+                  0.54,
+                  0.47,
+                  0.58
+                ]
+              }
+            ]
+          },
+          "transactions[10].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.18,
+                  0.16,
+                  0.43,
+                  0.2
+                ]
+              }
+            ]
+          },
+          "transactions[10].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.24,
+                  0.48,
+                  0.49,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "transactions[10].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.2,
+                  0.3,
+                  0.45,
+                  0.34
+                ]
+              }
+            ]
+          },
+          "transactions[10].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.15,
+                  0.15,
+                  0.4,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "transactions[10].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.19,
+                  0.42,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "transactions[11].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.64,
+                  0.08,
+                  0.89,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "transactions[11].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.46,
+                  0.52,
+                  0.71,
+                  0.56
+                ]
+              }
+            ]
+          },
+          "transactions[11].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.43,
+                  0.51,
+                  0.68,
+                  0.55
+                ]
+              }
+            ]
+          },
+          "transactions[11].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.23,
+                  0.41,
+                  0.48,
+                  0.45
+                ]
+              }
+            ]
+          },
+          "transactions[11].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.29,
+                  0.42,
+                  0.33
+                ]
+              }
+            ]
+          },
+          "transactions[12].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.27,
+                  0.29,
+                  0.52,
+                  0.33
+                ]
+              }
+            ]
+          },
+          "transactions[12].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.08,
+                  0.06,
+                  0.33,
+                  0.1
+                ]
+              }
+            ]
+          },
+          "transactions[12].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.06,
+                  0.22,
+                  0.31,
+                  0.26
+                ]
+              }
+            ]
+          },
+          "transactions[12].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.54,
+                  0.38,
+                  0.79,
+                  0.42
+                ]
+              }
+            ]
+          },
+          "transactions[12].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.39,
+                  0.42,
+                  0.43
+                ]
+              }
+            ]
+          },
+          "transactions[13].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.5,
+                  0.5,
+                  0.75,
+                  0.54
+                ]
+              }
+            ]
+          },
+          "transactions[13].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.53,
+                  0.31,
+                  0.78,
+                  0.35
+                ]
+              }
+            ]
+          },
+          "transactions[13].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.29,
+                  0.43,
+                  0.54,
+                  0.47
+                ]
+              }
+            ]
+          },
+          "transactions[13].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.25,
+                  0.35,
+                  0.5,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "transactions[13].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.49,
+                  0.42,
+                  0.53
+                ]
+              }
+            ]
+          },
+          "transactions[14].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.13,
+                  0.21,
+                  0.38,
+                  0.25
+                ]
+              }
+            ]
+          },
+          "transactions[14].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.15,
+                  0.35,
+                  0.4,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "transactions[14].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.52,
+                  0.14,
+                  0.77,
+                  0.18
+                ]
+              }
+            ]
+          },
+          "transactions[14].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.11,
+                  0.58,
+                  0.15
+                ]
+              }
+            ]
+          },
+          "transactions[14].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.09,
+                  0.42,
+                  0.13
+                ]
+              }
+            ]
+          },
+          "transactions[15].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.36,
+                  0.42,
+                  0.61,
+                  0.46
+                ]
+              }
+            ]
+          },
+          "transactions[15].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.37,
+                  0.39,
+                  0.62,
+                  0.43
+                ]
+              }
+            ]
+          },
+          "transactions[15].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.38,
+                  0.06,
+                  0.63,
+                  0.1
+                ]
+              }
+            ]
+          },
+          "transactions[15].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.64,
+                  0.08,
+                  0.89,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "transactions[15].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.19,
+                  0.42,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "transactions[16].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.22,
+                  0.34,
+                  0.47,
+                  0.38
+                ]
+              }
+            ]
+          },
+          "transactions[16].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.22,
+                  0.14,
+                  0.47,
+                  0.18
+                ]
+              }
+            ]
+          },
+          "transactions[16].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.61,
+                  0.27,
+                  0.86,
+                  0.31
+                ]
+              }
+            ]
+          },
+          "transactions[16].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.05,
+                  0.6,
+                  0.09
+                ]
+              }
+            ]
+          },
+          "transactions[16].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.29,
+                  0.42,
+                  0.33
+                ]
+              }
+            ]
+          },
+          "transactions[17].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.05,
+                  0.7,
+                  0.09
+                ]
+              }
+            ]
+          },
+          "transactions[17].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.44,
+                  0.18,
+                  0.69,
+                  0.22
+                ]
+              }
+            ]
+          },
+          "transactions[17].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.24,
+                  0.48,
+                  0.49,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "transactions[17].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.43,
+                  0.31,
+                  0.68,
+                  0.35
+                ]
+              }
+            ]
+          },
+          "transactions[17].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.39,
+                  0.42,
+                  0.43
+                ]
+              }
+            ]
+          },
+          "transactions[18].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.08,
+                  0.26,
+                  0.33,
+                  0.3
+                ]
+              }
+            ]
+          },
+          "transactions[18].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.06,
+                  0.22,
+                  0.31,
+                  0.26
+                ]
+              }
+            ]
+          },
+          "transactions[18].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.47,
+                  0.19,
+                  0.72,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "transactions[18].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.14,
+                  0.28,
+                  0.39,
+                  0.32
+                ]
+              }
+            ]
+          },
+          "transactions[18].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.54,
+                  0.28,
+                  0.79,
+                  0.32
+                ]
+              }
+            ]
+          },
+          "transactions[19].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.31,
+                  0.47,
+                  0.56,
+                  0.51
+                ]
+              }
+            ]
+          },
+          "transactions[19].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.51,
+                  0.47,
+                  0.76,
+                  0.51
+                ]
+              }
+            ]
+          },
+          "transactions[19].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.1,
+                  0.4,
+                  0.35,
+                  0.44
+                ]
+              }
+            ]
+          },
+          "transactions[19].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.25,
+                  0.7,
+                  0.29
+                ]
+              }
+            ]
+          },
+          "transactions[19].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.54,
+                  0.38,
+                  0.79,
+                  0.42
+                ]
+              }
+            ]
+          },
+          "transactions[20].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.52,
+                  0.14,
+                  0.77,
+                  0.18
+                ]
+              }
+            ]
+          },
+          "transactions[20].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.36,
+                  0.32,
+                  0.61,
+                  0.36
+                ]
+              }
+            ]
+          },
+          "transactions[20].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.31,
+                  0.07,
+                  0.56,
+                  0.11
+                ]
+              }
+            ]
+          },
+          "transactions[20].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.63,
+                  0.41,
+                  0.88,
+                  0.45
+                ]
+              }
+            ]
+          },
+          "transactions[20].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.08,
+                  0.16,
+                  0.33,
+                  0.2
+                ]
+              }
+            ]
+          },
+          "transactions[21].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.15,
+                  0.35,
+                  0.4,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "transactions[21].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.58,
+                  0.36,
+                  0.83,
+                  0.4
+                ]
+              }
+            ]
+          },
+          "transactions[21].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.54,
+                  0.28,
+                  0.79,
+                  0.32
+                ]
+              }
+            ]
+          },
+          "transactions[21].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.34,
+                  0.38,
+                  0.59,
+                  0.42
+                ]
+              }
+            ]
+          },
+          "transactions[21].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.08,
+                  0.26,
+                  0.33,
+                  0.3
+                ]
+              }
+            ]
+          },
+          "transactions[22].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.38,
+                  0.06,
+                  0.63,
+                  0.1
+                ]
+              }
+            ]
+          },
+          "transactions[22].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.2,
+                  0.4,
+                  0.45,
+                  0.44
+                ]
+              }
+            ]
+          },
+          "transactions[22].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.17,
+                  0.49,
+                  0.42,
+                  0.53
+                ]
+              }
+            ]
+          },
+          "transactions[22].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.05,
+                  0.35,
+                  0.3,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "transactions[22].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.15,
+                  0.7,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "transactions[23].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.61,
+                  0.27,
+                  0.86,
+                  0.31
+                ]
+              }
+            ]
+          },
+          "transactions[23].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.05,
+                  0.15,
+                  0.3,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "transactions[23].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.4,
+                  0.2,
+                  0.65,
+                  0.24
+                ]
+              }
+            ]
+          },
+          "transactions[23].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.13,
+                  0.11,
+                  0.38,
+                  0.15
+                ]
+              }
+            ]
+          },
+          "transactions[23].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.25,
+                  0.7,
+                  0.29
+                ]
+              }
+            ]
+          },
+          "transactions[24].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.47,
+                  0.19,
+                  0.72,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "transactions[24].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.27,
+                  0.19,
+                  0.52,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "transactions[24].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.26,
+                  0.12,
+                  0.51,
+                  0.16
+                ]
+              }
+            ]
+          },
+          "transactions[24].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.44,
+                  0.08,
+                  0.69,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "transactions[24].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.35,
+                  0.7,
+                  0.39
+                ]
+              }
+            ]
+          },
+          "transactions[25].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.1,
+                  0.4,
+                  0.35,
+                  0.44
+                ]
+              }
+            ]
+          },
+          "transactions[25].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.49,
+                  0.23,
+                  0.74,
+                  0.27
+                ]
+              }
+            ]
+          },
+          "transactions[25].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.49,
+                  0.33,
+                  0.74,
+                  0.37
+                ]
+              }
+            ]
+          },
+          "transactions[25].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.15,
+                  0.05,
+                  0.4,
+                  0.09
+                ]
+              }
+            ]
+          },
+          "transactions[25].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.45,
+                  0.7,
+                  0.49
+                ]
+              }
+            ]
+          },
+          "transactions[26].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.11,
+                  0.58,
+                  0.15
+                ]
+              }
+            ]
+          },
+          "transactions[26].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.34,
+                  0.48,
+                  0.59,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "transactions[26].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.12,
+                  0.54,
+                  0.37,
+                  0.58
+                ]
+              }
+            ]
+          },
+          "transactions[26].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.23,
+                  0.31,
+                  0.48,
+                  0.35
+                ]
+              }
+            ]
+          },
+          "transactions[26].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.05,
+                  0.7,
+                  0.09
+                ]
+              }
+            ]
+          },
+          "transactions[27].date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.32,
+                  0.81,
+                  0.36
+                ]
+              }
+            ]
+          },
+          "transactions[27].description": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.56,
+                  0.52,
+                  0.81,
+                  0.56
+                ]
+              }
+            ]
+          },
+          "transactions[27].type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.25,
+                  0.6,
+                  0.29
+                ]
+              }
+            ]
+          },
+          "transactions[27].amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.54,
+                  0.28,
+                  0.79,
+                  0.32
+                ]
+              }
+            ]
+          },
+          "transactions[27].category": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 2,
+                "document_id": "d1",
+                "filename": "bank_statement.pdf",
+                "bbox_norm": [
+                  0.45,
+                  0.15,
+                  0.7,
+                  0.19
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "bank_statement.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "bank_statement.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 2,
+          "pages_processed": 2,
+          "pages_succeeded": 2,
+          "pages_failed": 0
+        },
+        "job_id": "mock_loan_bank_statement.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 2,
+            "type": "bank_statement"
+          }
+        ],
+        "job_id": "mock_loan_bank_statement.pdf_split"
+      }
+    },
+    "payslip.pdf": {
+      "type": "payslip",
+      "language": "en-IN",
+      "mode": "basic",
+      "pages": 1,
+      "sha256": "b5807e638e985e87999fb507c122f1c4447b24223fb20f58bc76a38840e8cd81",
+      "classify": {
+        "type": "payslip",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: payslip",
+        "job_id": "mock_loan_payslip.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "employee_name": "Ramesh Kumar Sharma",
+          "employer": "TechNova Solutions Pvt Ltd",
+          "month": "2026-10",
+          "gross_pay": 125000,
+          "deductions_total": 30000,
+          "net_pay": 95000
+        },
+        "annotations": {
+          "employee_name": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "payslip.pdf",
+                "bbox_norm": [
+                  0.64,
+                  0.18,
+                  0.89,
+                  0.22
+                ]
+              }
+            ]
+          },
+          "employer": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "payslip.pdf",
+                "bbox_norm": [
+                  0.19,
+                  0.23,
+                  0.44,
+                  0.27
+                ]
+              }
+            ]
+          },
+          "month": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "payslip.pdf",
+                "bbox_norm": [
+                  0.64,
+                  0.08,
+                  0.89,
+                  0.12
+                ]
+              }
+            ]
+          },
+          "gross_pay": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "payslip.pdf",
+                "bbox_norm": [
+                  0.21,
+                  0.47,
+                  0.46,
+                  0.51
+                ]
+              }
+            ]
+          },
+          "deductions_total": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "payslip.pdf",
+                "bbox_norm": [
+                  0.42,
+                  0.34,
+                  0.67,
+                  0.38
+                ]
+              }
+            ]
+          },
+          "net_pay": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "payslip.pdf",
+                "bbox_norm": [
+                  0.28,
+                  0.16,
+                  0.53,
+                  0.2
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "payslip.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "payslip.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0
+        },
+        "job_id": "mock_loan_payslip.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 1,
+            "type": "payslip"
+          }
+        ],
+        "job_id": "mock_loan_payslip.pdf_split"
+      }
+    },
+    "sanction_letter.pdf": {
+      "type": "sanction_letter",
+      "language": "en-IN",
+      "mode": "basic",
+      "pages": 1,
+      "sha256": "df4cd4f1db18698695e22fbd18c2e138687e56dc4c50c0561f98f414c6e8ed12",
+      "classify": {
+        "type": "sanction_letter",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: sanction_letter",
+        "job_id": "mock_loan_sanction_letter.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "sanctioned_amount": 1800000,
+          "interest_rate": 8.65,
+          "tenure_months": 240,
+          "emi": 15740,
+          "sanction_date": "2026-11-28",
+          "loan_type": "Home Loan",
+          "conditions": [
+            "Property title verification",
+            "Disbursement linked to construction stage",
+            "Insurance assignment to the bank"
+          ]
+        },
+        "annotations": {
+          "sanctioned_amount": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "sanction_letter.pdf",
+                "bbox_norm": [
+                  0.49,
+                  0.13,
+                  0.74,
+                  0.17
+                ]
+              }
+            ]
+          },
+          "interest_rate": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "sanction_letter.pdf",
+                "bbox_norm": [
+                  0.28,
+                  0.26,
+                  0.53,
+                  0.3
+                ]
+              }
+            ]
+          },
+          "tenure_months": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "sanction_letter.pdf",
+                "bbox_norm": [
+                  0.38,
+                  0.16,
+                  0.63,
+                  0.2
+                ]
+              }
+            ]
+          },
+          "emi": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "sanction_letter.pdf",
+                "bbox_norm": [
+                  0.1,
+                  0.2,
+                  0.35,
+                  0.24
+                ]
+              }
+            ]
+          },
+          "sanction_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "sanction_letter.pdf",
+                "bbox_norm": [
+                  0.46,
+                  0.22,
+                  0.71,
+                  0.26
+                ]
+              }
+            ]
+          },
+          "loan_type": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "sanction_letter.pdf",
+                "bbox_norm": [
+                  0.18,
+                  0.26,
+                  0.43,
+                  0.3
+                ]
+              }
+            ]
+          },
+          "conditions[0]": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "sanction_letter.pdf",
+                "bbox_norm": [
+                  0.33,
+                  0.51,
+                  0.58,
+                  0.55
+                ]
+              }
+            ]
+          },
+          "conditions[1]": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "sanction_letter.pdf",
+                "bbox_norm": [
+                  0.64,
+                  0.18,
+                  0.89,
+                  0.22
+                ]
+              }
+            ]
+          },
+          "conditions[2]": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "sanction_letter.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.35,
+                  0.6,
+                  0.39
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "sanction_letter.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "sanction_letter.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0
+        },
+        "job_id": "mock_loan_sanction_letter.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 1,
+            "type": "sanction_letter"
+          }
+        ],
+        "job_id": "mock_loan_sanction_letter.pdf_split"
+      }
+    },
+    "rbi_circular.pdf": {
+      "type": "rbi_circular",
+      "language": "en-IN",
+      "mode": "advanced",
+      "pages": 1,
+      "sha256": "fbf3a41cdb76982fa1a65397378913df54ec435e0361dc5b8b2e08d6b18fa00b",
+      "classify": {
+        "type": "rbi_circular",
+        "confidence": 0.99,
+        "reasoning": "Mock classification: rbi_circular",
+        "job_id": "mock_loan_rbi_circular.pdf_classify"
+      },
+      "extract": {
+        "result": {
+          "circular_no": "RBI/2026-27/45 DOR.KYC",
+          "issue_date": "2026-09-30",
+          "subject": "Know Your Customer (KYC) norms — verification of documents in loan files",
+          "clauses": [
+            {
+              "clause_no": "3.1",
+              "title": "PAN verification",
+              "requirement": "PAN shall be obtained and verified for all loan applicants"
+            },
+            {
+              "clause_no": "3.2",
+              "title": "Name consistency",
+              "requirement": "The name of the applicant shall be consistent across identity and address documents"
+            },
+            {
+              "clause_no": "3.3",
+              "title": "Statement freshness",
+              "requirement": "Bank statements submitted shall not be older than 90 days as on the date of application"
+            },
+            {
+              "clause_no": "4.1",
+              "title": "Income proof",
+              "requirement": "Income declared shall be supported by salary slips or equivalent income proof"
+            },
+            {
+              "clause_no": "4.2",
+              "title": "Existing obligations",
+              "requirement": "Existing loan obligations shall be declared and verified against account statements"
+            },
+            {
+              "clause_no": "5.1",
+              "title": "Aadhaar",
+              "requirement": "Aadhaar shall be obtained for customer due diligence"
+            },
+            {
+              "clause_no": "4.3",
+              "title": "PEP declaration",
+              "requirement": "A self-declaration on political exposure shall be obtained from the applicant"
+            }
+          ]
+        },
+        "annotations": {
+          "circular_no": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.44,
+                  0.48,
+                  0.69,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "issue_date": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.19,
+                  0.23,
+                  0.44,
+                  0.27
+                ]
+              }
+            ]
+          },
+          "subject": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.21,
+                  0.07,
+                  0.46,
+                  0.11
+                ]
+              }
+            ]
+          },
+          "clauses[0].clause_no": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.24,
+                  0.48,
+                  0.49,
+                  0.52
+                ]
+              }
+            ]
+          },
+          "clauses[0].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.35,
+                  0.15,
+                  0.6,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "clauses[0].requirement": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.29,
+                  0.13,
+                  0.54,
+                  0.17
+                ]
+              }
+            ]
+          },
+          "clauses[1].clause_no": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.52,
+                  0.24,
+                  0.77,
+                  0.28
+                ]
+              }
+            ]
+          },
+          "clauses[1].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.09,
+                  0.13,
+                  0.34,
+                  0.17
+                ]
+              }
+            ]
+          },
+          "clauses[1].requirement": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.51,
+                  0.17,
+                  0.76,
+                  0.21
+                ]
+              }
+            ]
+          },
+          "clauses[2].clause_no": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.43,
+                  0.21,
+                  0.68,
+                  0.25
+                ]
+              }
+            ]
+          },
+          "clauses[2].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.2,
+                  0.4,
+                  0.45,
+                  0.44
+                ]
+              }
+            ]
+          },
+          "clauses[2].requirement": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.13,
+                  0.21,
+                  0.38,
+                  0.25
+                ]
+              }
+            ]
+          },
+          "clauses[3].clause_no": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.11,
+                  0.47,
+                  0.36,
+                  0.51
+                ]
+              }
+            ]
+          },
+          "clauses[3].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.31,
+                  0.17,
+                  0.56,
+                  0.21
+                ]
+              }
+            ]
+          },
+          "clauses[3].requirement": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.58,
+                  0.46,
+                  0.83,
+                  0.5
+                ]
+              }
+            ]
+          },
+          "clauses[4].clause_no": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.39,
+                  0.23,
+                  0.64,
+                  0.27
+                ]
+              }
+            ]
+          },
+          "clauses[4].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.05,
+                  0.15,
+                  0.3,
+                  0.19
+                ]
+              }
+            ]
+          },
+          "clauses[4].requirement": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.2,
+                  0.5,
+                  0.45,
+                  0.54
+                ]
+              }
+            ]
+          },
+          "clauses[5].clause_no": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.07,
+                  0.49,
+                  0.32,
+                  0.53
+                ]
+              }
+            ]
+          },
+          "clauses[5].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.16,
+                  0.42,
+                  0.41,
+                  0.46
+                ]
+              }
+            ]
+          },
+          "clauses[5].requirement": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.42,
+                  0.54,
+                  0.67,
+                  0.58
+                ]
+              }
+            ]
+          },
+          "clauses[6].clause_no": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.58,
+                  0.46,
+                  0.83,
+                  0.5
+                ]
+              }
+            ]
+          },
+          "clauses[6].title": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.27,
+                  0.19,
+                  0.52,
+                  0.23
+                ]
+              }
+            ]
+          },
+          "clauses[6].requirement": {
+            "confidence": 0.97,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "d1",
+                "filename": "rbi_circular.pdf",
+                "bbox_norm": [
+                  0.27,
+                  0.29,
+                  0.52,
+                  0.33
+                ]
+              }
+            ]
+          }
+        },
+        "source_map": {
+          "d1": {
+            "filename": "rbi_circular.pdf"
+          }
+        },
+        "documents": [
+          {
+            "id": "d1",
+            "filename": "rbi_circular.pdf"
+          }
+        ],
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0
+        },
+        "job_id": "mock_loan_rbi_circular.pdf_extract"
+      },
+      "split": {
+        "segments": [
+          {
+            "start": 1,
+            "end": 1,
+            "type": "rbi_circular"
+          }
+        ],
+        "job_id": "mock_loan_rbi_circular.pdf_split"
+      }
+    }
+  }
+}

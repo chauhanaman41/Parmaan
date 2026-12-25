@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — Pramaan (प्रमाण) Document Intelligence</title>
+  <meta name="description" content="Complete technical and compliance documentation for Pramaan: architecture, Sarvam Vision integration, 12 extraction schemas, deterministic rules engine, 100 dynamic answer types, audit ledger, cost model, and REST API.">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="docs-body">
+  <!-- Sticky Docs Top Bar -->
+  <header class="docs-topbar">
+    <div class="docs-topbar-left">
+      <button type="button" class="docs-mobile-menu-btn" id="docs-mobile-btn" aria-label="Toggle documentation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark">प्र</span>
+        <span class="brand-text">
+          <span class="brand-name">Pramaan</span>
+        </span>
+      </a>
+      <span class="docs-badge">Docs</span>
+    </div>
+
+    <button type="button" class="docs-search-btn" id="docs-search-trigger" aria-label="Search documentation">
+      <span class="s-left">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span>Search schemas, rules, APIs, answer types…</span>
+      </span>
+      <span class="kbd-hint">Ctrl K</span>
+    </button>
+
+    <div class="docs-topbar-right">
+      <a href="index.html" class="nav-direct nav-hide-sm">Home</a>
+      <a href="setup.html" class="nav-direct nav-hide-sm">Local Setup</a>
+      <button class="lang-toggle nav-hide-sm" type="button" data-lang-toggle aria-label="Toggle language">
+        <span class="flag-dot" aria-hidden="true"></span>
+        <span class="lang-label">English (EN)</span>
+      </button>
+      <a href="setup.html" class="btn-pill btn-pill-dark btn-pill-sm">
+        <span>Host Locally</span>
+        <span class="btn-arrow">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 3-Column Documentation Shell -->
+  <div class="docs-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-nav-group">
+        <div class="docs-nav-group-title">Getting Started</div>
+        <a class="docs-nav-link active" href="#overview">Overview &amp; Vision</a>
+        <a class="docs-nav-link" href="#quickstart">Quickstart &amp; Modes</a>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-group-title">Architecture &amp; Data</div>
+        <a class="docs-nav-link" href="#architecture">Extraction-First Pipeline</a>
+        <a class="docs-nav-link" href="#evidence-model">Evidence Model &amp; Provenance</a>
+        <a class="docs-nav-link" href="#repo-layout">Repository Layout</a>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-group-title">Domain Pipelines</div>
+        <a class="docs-nav-link" href="#domains">All 11 Domain Outputs</a>
+        <a class="docs-nav-link" href="#domain-banking">Banking Suite (B1–B4)</a>
+        <a class="docs-nav-link" href="#domain-insurance">Insurance Suite (B5–B8)</a>
+        <a class="docs-nav-link" href="#domain-legal">Legal Suite (B9–B11)</a>
+        <a class="docs-nav-link" href="#samples">5 Sample Scenarios</a>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-group-title">Sarvam Document AI</div>
+        <a class="docs-nav-link" href="#sarvam-integration">API Auth, Retries &amp; Pricing</a>
+        <a class="docs-nav-link" href="#extraction-schemas">12 Extraction Schemas</a>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-group-title">Rules &amp; Dynamic UI</div>
+        <a class="docs-nav-link" href="#rules-engine">Deterministic Rule Engine</a>
+        <a class="docs-nav-link" href="#answer-types">100 Dynamic Answer Types</a>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-group-title">Compliance &amp; Economics</div>
+        <a class="docs-nav-link" href="#security-audit">Security, DPDP &amp; Audit Chain</a>
+        <a class="docs-nav-link" href="#business-case">Cost Model &amp; Business Case</a>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-group-title">API &amp; Verification</div>
+        <a class="docs-nav-link" href="#api-reference">REST API Reference</a>
+        <a class="docs-nav-link" href="#error-codes">Error Codes &amp; Gates</a>
+      </div>
+    </aside>
+
+    <!-- Center Article Column -->
+    <main class="docs-main">
+      <article class="docs-article">
+        <!-- Hero Banner -->
+        <div class="docs-hero-banner">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Normative Product &amp; Technical Reference</span>
+          <h1>Pramaan (प्रमाण) Documentation</h1>
+          <p>Everything you need to understand, audit, configure, and run Pramaan — an evidence-native document intelligence workbench built on Sarvam Document AI (Vision v1), Sarvam 105B, zero runtime npm dependencies, and Node.js ≥ 22.13 built-ins.</p>
+
+          <div class="docs-quick-cards">
+            <a href="setup.html" class="docs-mini-card">
+              <strong>Run Locally in 2 Mins →</strong>
+              <span>Interactive 8-step setup wizard with screenshots</span>
+            </a>
+            <a href="#extraction-schemas" class="docs-mini-card">
+              <strong>12 Typed Schemas →</strong>
+              <span>Exact JSON fields, modes &amp; instructions</span>
+            </a>
+            <a href="#answer-types" class="docs-mini-card">
+              <strong>100 Answer Types →</strong>
+              <span>Filterable A–K visualization registry</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 1. Overview & Vision -->
+        <section class="docs-section" id="overview">
+          <h2>Overview &amp; Vision <a class="section-anchor" href="#overview">#</a></h2>
+          <p><strong>Pramaan</strong> (Hindi for <em>evidence / proof</em>) turns messy, scanned, handwritten, and Indian-language document piles into a verified <strong>evidence graph</strong>. Instead of retrieving text blobs like standard RAG chatbots, every fact keeps its typed value, confidence score, page number, normalized bounding box (<code>bbox_norm</code>), and exact source span.</p>
+
+          <div class="callout ok">
+            <span class="callout-icon">★</span>
+            <div>
+              <strong>Vision Statement</strong>
+              <p>Every regulated decision is made on extracted, cited, machine-checked evidence — in any Indian language — with a human in the loop only where confidence demands it.</p>
+            </div>
+          </div>
+
+          <h3>Why Pramaan vs. Alternatives</h3>
+          <div class="table-wrap">
+            <table class="docs-table">
+              <thead>
+                <tr><th>Alternative</th><th>What it does</th><th>Where it breaks for regulated work</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Generic OCR</strong></td><td>Dumps raw text strings</td><td>No typed values, no field confidence, no arithmetic checks, weak Indic handwriting</td></tr>
+                <tr><td><strong>Standard RAG</strong></td><td>Retrieves &amp; paraphrases chunks</td><td>Cannot reconcile balances, cannot cross-check documents, no bbox citations, hallucinates</td></tr>
+                <tr><td><strong>Global Document AI</strong></td><td>Strong English extraction</td><td>Weak across 22 Indian languages, no RBI/IRDAI rules, no regulated review workflow</td></tr>
+                <tr><td><strong>Rules-Only IDP</strong></td><td>Rigid template extraction</td><td>Brittle on layout shifts, no multilingual client explanation or reasoning over evidence</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Five Core Differentiators</h3>
+          <ol>
+            <li><strong>Evidence-native, not retrieval-native:</strong> arithmetic and cross-document checks execute on typed facts with coordinates, never paraphrased text.</li>
+            <li><strong>Dynamic answering (100 typed outputs):</strong> the Response Director chooses a waterfall, sankey, RACI, quadrant, timeline, or KPI card to fit the question.</li>
+            <li><strong>Regulated workflow built in:</strong> confidence-band routing, immutable <code>human_override</code> corrections, and SHA-256 hash-chained audit logs ship out of the box.</li>
+            <li><strong>RBI / IRDAI domain rule packs:</strong> circular clause mapping and policy-vs-claim checks run as pure, deterministic, citable code.</li>
+            <li><strong>Multilingual by design:</strong> Hindi Devanagari scans are extracted natively via Sarvam Vision and explained back in plain Hindi or English.</li>
+          </ol>
+        </section>
+
+        <!-- 2. Quickstart & Modes -->
+        <section class="docs-section" id="quickstart">
+          <h2>Quickstart &amp; Modes <a class="section-anchor" href="#quickstart">#</a></h2>
+          <p>Pramaan requires <strong>Node.js ≥ 22.13.0</strong> (for unflagged built-in <code>node:sqlite</code>) and <strong>zero npm packages</strong>. There is no build step, no transpiler, and no external CDN call at runtime.</p>
+
+          <div class="code-block">
+            <div class="code-head">
+              <div class="code-label"><span class="code-dots"><span></span><span></span><span></span></span> Quickstart</div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="code-tabs" role="tablist">
+                  <button class="code-tab active" data-lang="ps" role="tab" aria-selected="true">PowerShell</button>
+                  <button class="code-tab" data-lang="sh" role="tab" aria-selected="false">macOS / Linux</button>
+                </div>
+                <button class="copy-btn" type="button" data-copy-pre>Copy</button>
+              </div>
+            </div>
+            <pre data-lang="ps"><span class="tok-cmd">git clone</span> <span class="tok-url">https://github.com/chauhanaman41/Parmaan.git</span>
+<span class="tok-cmd">cd</span> Parmaan
+<span class="tok-cmd">npm start</span>   <span class="tok-cmt"># Opens http://127.0.0.1:4310 (Mock Mode — zero API key)</span></pre>
+            <pre data-lang="sh" hidden><span class="tok-cmd">git clone</span> <span class="tok-url">https://github.com/chauhanaman41/Parmaan.git</span>
+<span class="tok-cmd">cd</span> Parmaan
+<span class="tok-cmd">npm start</span>   <span class="tok-cmt"># Opens http://127.0.0.1:4310 (Mock Mode — zero API key)</span></pre>
+          </div>
+
+          <div class="callout">
+            <span class="callout-icon">ℹ</span>
+            <div>
+              <strong>Mock Mode vs. Live Sarvam Mode</strong>
+              <p>Both providers implement the exact same normalized interface in <code>docs/API_CONTRACTS.md</code> §2. The pipeline never branches on provider kind. When <code>SARVAM_API_KEY</code> is blank, <code>PRAMAAN_PROVIDER=auto</code> selects deterministic <strong>Mock Mode</strong> (zero credits consumed). Setting <code>SARVAM_API_KEY</code> in <code>.env</code> switches <code>/health</code> to <code>provider: "sarvam"</code> and <code>llm: "sarvam-105b"</code>. Setting <code>PRAMAAN_PROVIDER=mock</code> forces offline mode even when a key exists.</p>
+            </div>
+          </div>
+
+          <p>For a guided visual walkthrough with one step per screen and screenshots, open the <a href="setup.html" style="color:var(--brand-primary);font-weight:600;text-decoration:underline">Local Host Setup Wizard →</a>.</p>
+        </section>
+
+        <!-- 3. Architecture -->
+        <section class="docs-section" id="architecture">
+          <h2>Extraction-First Pipeline <a class="section-anchor" href="#architecture">#</a></h2>
+          <p>Every case flows through eight deterministic, audited stages inside <code>src/pipeline.mjs</code>. Nothing is invented downstream of extraction.</p>
+
+          <figure class="docs-figure">
+            <img src="assets/images/docs-architecture.jpg" alt="Pramaan extraction-first architecture diagram showing Documents to Sarvam Document AI to Evidence Store to Rule Engine, Sarvam 105B Reasoner, and Response Director">
+            <figcaption>End-to-end extraction-first pipeline: every arrow that mutates state appends atomically to the SHA-256 audit ledger.</figcaption>
+          </figure>
+
+          <ol>
+            <li><strong>Intake:</strong> Files are validated by extension and magic-byte signature (PDF, PNG, JPEG), hashed with SHA-256, and staged under opaque IDs in <code>data/uploads/</code>. Emits <code>case.created</code> and <code>doc.staged</code>.</li>
+            <li><strong>Classify (and Split):</strong> Every document is classified against the 12 schema keys plus 2 presence-only labels (<code>aadhaar</code>, <code>pep_declaration</code>). Declared bundles run <code>split</code> first.</li>
+            <li><strong>Extract:</strong> Runs typed schema extraction per document using explicit BCP-47 language (<code>en-IN</code> / <code>hi-IN</code>) and calibrated <code>basic</code> or <code>advanced</code> mode.</li>
+            <li><strong>Evidence Store:</strong> Normalizes <code>annotations</code> into immutable evidence records in <code>node:sqlite</code>. Null results with confidence <code>0</code> become <code>status: "missing"</code>; failed pages become <code>"unreadable"</code>.</li>
+            <li><strong>Rules Engine:</strong> Executes pure domain checks + cross-cutting QC rules anchored to the case <code>intake_date</code>. No LLM touches arithmetic or compliance verdicts.</li>
+            <li><strong>Reason &amp; Response Director:</strong> Composes 1..n typed <code>AnswerSpec</code> objects (from the 100-type registry) over active evidence. LLM tasks (<code>narrative</code>, <code>director_pick</code>, <code>notice_explain</code>, <code>summarize</code>, <code>translate</code>) cite only existing evidence IDs.</li>
+            <li><strong>Report Publication:</strong> Validates both citation gates (<code>QC.CIT.01</code> and <code>QC.EVID.02</code>) before saving the report revision.</li>
+            <li><strong>Post &amp; Cleanup:</strong> Updates cost ledger, appends <code>case.completed</code>, and deletes raw staged uploads by default (unless <code>SARVAM_RETAIN_RAW=1</code>).</li>
+          </ol>
+        </section>
+
+        <!-- 4. Evidence Model -->
+        <section class="docs-section" id="evidence-model">
+          <h2>Evidence Model &amp; Provenance <a class="section-anchor" href="#evidence-model">#</a></h2>
+          <p>Provenance is never dropped across transforms. Every extracted field is stored with the canonical Evidence shape:</p>
+
+          <div class="code-block">
+            <div class="code-head">
+              <div class="code-label"><span class="code-dots"><span></span><span></span><span></span></span> Evidence record JSON</div>
+              <button class="copy-btn" type="button" data-copy-pre>Copy</button>
+            </div>
+            <pre>{
+  <span class="tok-key">"id"</span>: <span class="tok-str">"ev_01hz..."</span>,
+  <span class="tok-key">"case_id"</span>: <span class="tok-str">"case_01hz..."</span>,
+  <span class="tok-key">"doc_id"</span>: <span class="tok-str">"doc_statement"</span>,
+  <span class="tok-key">"field_path"</span>: <span class="tok-str">"transactions[3].amount"</span>,
+  <span class="tok-key">"value"</span>: <span class="tok-num">184500.0</span>,
+  <span class="tok-key">"confidence"</span>: <span class="tok-num">0.97</span>,
+  <span class="tok-key">"page"</span>: <span class="tok-num">2</span>,
+  <span class="tok-key">"bbox_norm"</span>: [<span class="tok-num">0.21</span>, <span class="tok-num">0.44</span>, <span class="tok-num">0.42</span>, <span class="tok-num">0.47</span>],
+  <span class="tok-key">"span"</span>: <span class="tok-str">"₹ 1,84,500.00"</span>,
+  <span class="tok-key">"status"</span>: <span class="tok-str">"ok"</span>,        <span class="tok-cmt">// ok | missing | low_confidence | unreadable | conflict | human_override</span>
+  <span class="tok-key">"model"</span>: <span class="tok-str">"sarvam-vision-v1"</span>,
+  <span class="tok-key">"mode"</span>: <span class="tok-str">"advanced"</span>,
+  <span class="tok-key">"language"</span>: <span class="tok-str">"en-IN"</span>
+}</pre>
+          </div>
+
+          <p>Human corrections never mutate original evidence. Submitting a correction inserts a new record with <code>status: "human_override"</code> and a <code>replaces</code> pointer to the original record, then recomputes rules and publishes a fresh report revision.</p>
+        </section>
+
+        <!-- 5. Repository Layout -->
+        <section class="docs-section" id="repo-layout">
+          <h2>Repository Layout <a class="section-anchor" href="#repo-layout">#</a></h2>
+          <div class="table-wrap">
+            <table class="docs-table">
+              <thead><tr><th>Path</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>src/server.mjs</code></td><td>Zero-dep HTTP server on <code>127.0.0.1:4310</code>, static serving of <code>web/</code>, 50 MiB body cap</td></tr>
+                <tr><td><code>src/api.mjs</code></td><td>REST router covering cases, run, ask, review, export, audit, gallery, demo, and health</td></tr>
+                <tr><td><code>src/pipeline.mjs</code></td><td>End-to-end orchestration, staging cleanup, cost calculation, and revision publishing</td></tr>
+                <tr><td><code>src/evidence.mjs</code></td><td>SQLite-backed store for cases, documents, evidence, flags, and question history</td></tr>
+                <tr><td><code>src/audit.mjs</code></td><td>Append-only SHA-256 hash-chained ledger with atomic <code>audit_head</code> check</td></tr>
+                <tr><td><code>src/schemas.mjs</code></td><td>All 12 Sarvam Vision JSON schemas, modes, and prompt instructions</td></tr>
+                <tr><td><code>src/rules.mjs</code></td><td>Deterministic rule engine catalog, benchmarks, RBI checker map, and QC checks</td></tr>
+                <tr><td><code>src/answers.mjs</code></td><td>Machine-readable registry of 100 dynamic answer types (ids 1–100, categories A–K)</td></tr>
+                <tr><td><code>src/director.mjs</code></td><td>Maps user questions and intents to validated <code>AnswerSpec</code> visualizations</td></tr>
+                <tr><td><code>src/providers/</code></td><td><code>mock.mjs</code> (sidecar replay), <code>sarvam.mjs</code> (live Document AI), <code>llm.mjs</code> (Sarvam 105B / templates)</td></tr>
+                <tr><td><code>src/domains/</code></td><td><code>banking.mjs</code>, <code>insurance.mjs</code>, <code>legal.mjs</code> report builders (B1–B11)</td></tr>
+                <tr><td><code>web/</code></td><td>Static HTML/CSS/JS pages (<code>index.html</code>, <code>docs.html</code>, <code>setup.html</code>, <code>app.html</code>) + vendored ECharts, Mermaid, India GeoJSON</td></tr>
+                <tr><td><code>samples/</code></td><td>5 committed scenarios with synthetic PDFs/PNGs, <code>sidecar.json</code>, and <code>golden.json</code></td></tr>
+                <tr><td><code>eval/harness.mjs</code></td><td>Accuracy evaluation harness generating <code>reports/eval-report.md</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. All 11 Domain Outputs -->
+        <section class="docs-section" id="domains">
+          <h2>All 11 Domain Outputs (B1–B11) <a class="section-anchor" href="#domains">#</a></h2>
+          <p>Every report also carries the 4 cross-cutting guarantees: <strong>C1</strong> Source citations, <strong>C2</strong> Confidence + review routing, <strong>C3</strong> Audit trail logs, and <strong>C4</strong> Uncertainty / escalation flags.</p>
+
+          <div class="table-wrap">
+            <table class="docs-table">
+              <thead><tr><th>ID</th><th>Deliverable</th><th>Scenario</th><th>Answer Types Used</th></tr></thead>
+              <tbody>
+                <tr><td><strong>B1</strong></td><td>Loan underwriting document check report</td><td><code>loan</code></td><td>95 KPI + 1 checklist table</td></tr>
+                <tr><td><strong>B2</strong></td><td>KYC verification output</td><td><code>loan</code>, <code>hindi_stmt</code></td><td>3 comparison matrix</td></tr>
+                <tr><td><strong>B3</strong></td><td>Bank statement analysis</td><td><code>loan</code>, <code>hindi_stmt</code></td><td>5 sparkline table, 18 tornado, 62 sankey, 34 donut</td></tr>
+                <tr><td><strong>B4</strong></td><td>RBI circular compliance check</td><td><code>loan</code></td><td>1 clause ↔ evidence table</td></tr>
+                <tr><td><strong>B5</strong></td><td>Claims intake &amp; structured extraction</td><td><code>claim</code></td><td>1 itemized intake table</td></tr>
+                <tr><td><strong>B6</strong></td><td>Claim validation (arithmetic)</td><td><code>claim</code></td><td>39 waterfall + review routing</td></tr>
+                <tr><td><strong>B7</strong></td><td>Policy-vs-claim matching</td><td><code>claim</code></td><td>3 clause verdict matrix</td></tr>
+                <tr><td><strong>B8</strong></td><td>Fraud &amp; mismatch flags</td><td><code>claim</code></td><td>Duplicate, total mismatch &amp; inflated rate flags</td></tr>
+                <tr><td><strong>B9</strong></td><td>Contract review &amp; clause extraction</td><td><code>contract</code></td><td>1 clause table + 100 risk quadrant</td></tr>
+                <tr><td><strong>B10</strong></td><td>Case-file summarisation</td><td><code>contract</code>, <code>hindi_notice</code></td><td>1 structured summary + 88 timeline</td></tr>
+                <tr><td><strong>B11</strong></td><td>Plain-language multilingual notice explanation</td><td><code>hindi_notice</code></td><td>Hindi/English narrative cited to notice pages</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Banking Suite -->
+        <section class="docs-section" id="domain-banking">
+          <h2>Banking Suite (B1–B4) <a class="section-anchor" href="#domain-banking">#</a></h2>
+          <p>Covers home loans, vehicle loans, KYC cross-verification, 6-month bank statement reconciliation (including Hindi Devanagari statements), and RBI circular compliance.</p>
+          <ul>
+            <li><strong>Required docs (<code>BANK.DOC.01</code>):</strong> <code>home_loan</code> requires <code>loan_application</code>, <code>pan_card</code>, <code>bank_statement</code>, <code>payslip</code>, <code>sanction_letter</code>, and <code>aadhaar</code> (presence-only classify label).</li>
+            <li><strong>Freshness checks (<code>BANK.DOC.02</code>):</strong> flags bank statements older than 90 days or payslips older than 60 days relative to <code>intake_date</code>.</li>
+            <li><strong>KYC consistency (<code>BANK.DOC.03–05</code>):</strong> token-normalized name match, exact PAN equality, and normalized DOB equality across all documents.</li>
+            <li><strong>Statement math (<code>BANK.STMT.01–06</code>):</strong> balance reconciliation (<code>±₹5</code> tolerance), negative running balance, undeclared recurring EMIs, large non-salary tx (≥ 2× median), annualized salary &lt; 80% declared, and bounce/dishonour charges.</li>
+            <li><strong>RBI circular map (<code>BANK.RBI.01</code>):</strong> checks clauses <code>3.1</code>–<code>5.1</code> against live file evidence; unknown clauses default to <code>needs_review</code>.</li>
+          </ul>
+        </section>
+
+        <!-- 8. Insurance Suite -->
+        <section class="docs-section" id="domain-insurance">
+          <h2>Insurance Suite (B5–B8) <a class="section-anchor" href="#domain-insurance">#</a></h2>
+          <figure class="docs-figure">
+            <img src="assets/images/suite-insurance.jpg" alt="Pramaan Insurance Suite showing waterfall bridge chart, coverage matrix, and fraud flags">
+            <figcaption>Insurance Suite combines deterministic bill arithmetic (waterfall), clause-level policy matching, and duplicate/rate fraud flags.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Completeness &amp; math (<code>INS.CLM.01–03</code>):</strong> checks 6 required claim fields, verifies <code>Σ(qty × rate) == total_amount</code> per bill (±₹1), and reconciles sum of net payables against claimed amount.</li>
+            <li><strong>Fraud &amp; anomaly flags (<code>INS.CLM.04–05, 10</code>):</strong> detects duplicate bills by hospital + sorted items + total, dates outside admission/discharge window, and line items &gt; 2× clinical benchmarks (room ₹2,500/day, ICU ₹6,000/day, consultation ₹800, lab ₹1,500, medicines ₹1,500/day, ambulance ₹1,200).</li>
+            <li><strong>Policy coverage (<code>INS.CLM.06–09</code>):</strong> checks cosmetic exclusions, waiting periods (months converted via <code>round(months × 365 / 12)</code>), sum insured ceiling, and per-day / per-claim sub-limits.</li>
+          </ul>
+        </section>
+
+        <!-- 9. Legal Suite -->
+        <section class="docs-section" id="domain-legal">
+          <h2>Legal Suite (B9–B11) <a class="section-anchor" href="#domain-legal">#</a></h2>
+          <ul>
+            <li><strong>Contract checks (<code>LEG.CON.01–05</code>):</strong> checks presence of all 7 required clause types (<code>obligation</code>, <code>payment</code>, <code>liability</code>, <code>indemnity</code>, <code>termination</code>, <code>governing_law</code>, <code>confidentiality</code>); flags <code>high</code> risk clauses or <code>HIGH_RISK</code> patterns (auto-renewal, unilateral termination, liability cap, one-sided indemnity); warns on renewals ≤ 30 days, term mismatches &gt; 30 days, and conflicting payment amounts.</li>
+            <li><strong>Legal notice alerts (<code>LEG.NOT.01–02</code>):</strong> critical flag when compliance deadline is ≤ <code>intake + 7 days</code>; warns when demanded amount differs from other case documents.</li>
+            <li><strong>Court orders (<code>LEG.ORD.01–02</code>):</strong> info flag when next hearing is ≤ 14 days; warns if case status is <code>disposed</code>/<code>closed</code> with a future hearing date.</li>
+            <li><strong>Multilingual explainer (B11):</strong> parses Devanagari Hindi legal notices via <code>parse</code> + <code>notice_explain</code> to produce a plain-language Hindi summary locked to cited evidence IDs.</li>
+          </ul>
+        </section>
+
+        <!-- 10. Sample Scenarios -->
+        <section class="docs-section" id="samples">
+          <h2>5 Committed Sample Scenarios <a class="section-anchor" href="#samples">#</a></h2>
+          <p>Fixed intake date across all golden scenarios: <strong><code>2026-12-24</code></strong> (ensures time-sensitive rules stay reproducible forever).</p>
+          <div class="table-wrap">
+            <table class="docs-table">
+              <thead><tr><th>ID</th><th>Domain</th><th>Language</th><th>Documents</th><th>Key Exercises</th></tr></thead>
+              <tbody>
+                <tr><td><code>loan</code></td><td>banking</td><td>en-IN</td><td>6 PDFs (7p)</td><td>Checklist, KYC match, 28-tx statement reconciliation, RBI circular</td></tr>
+                <tr><td><code>hindi_stmt</code></td><td>banking</td><td>hi-IN</td><td>2 PNGs (2p)</td><td>Devanagari extraction, KYC mismatch alert, Hindi Q&amp;A trend</td></tr>
+                <tr><td><code>claim</code></td><td>insurance</td><td>en-IN</td><td>4 PDFs (5p)</td><td>Arithmetic check, waterfall, waiting periods, duplicate bill flag</td></tr>
+                <tr><td><code>contract</code></td><td>legal</td><td>en-IN</td><td>2 PDFs (6p)</td><td>Clause risk quadrant, missing confidentiality, court order summary</td></tr>
+                <tr><td><code>hindi_notice</code></td><td>legal</td><td>hi-IN</td><td>1 PNG + 1 PDF (3p)</td><td>Critical deadline alert, plain-language Hindi explanation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 11. Sarvam API Integration -->
+        <section class="docs-section" id="sarvam-integration">
+          <h2>Sarvam Document AI Integration <a class="section-anchor" href="#sarvam-integration">#</a></h2>
+          <div class="callout warn">
+            <span class="callout-icon">!</span>
+            <div>
+              <strong>Mandatory Header &amp; Request Rules</strong>
+              <p>Document AI requires header <code>api-subscription-key</code> on every call (<code>Authorization: Bearer</code> is rejected). Always pass explicit BCP-47 <code>language</code> (e.g. <code>hi-IN</code>, <code>en-IN</code>; Odia is <code>od-IN</code>) and <code>output_format="md"</code> rather than <code>"markdown"</code>. Send <code>Idempotency-Key</code> on every Extract job.</p>
+            </div>
+          </div>
+
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/doc-ai/v1/job/parse</span><span class="endpoint-note">≤ 20 pages · ₹0.50/page</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/doc-ai/v1/job/extract</span><span class="endpoint-note">≤ 500 pages · basic ₹1.00 / advanced ₹2.50</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/doc-ai/v1/job/split</span><span class="endpoint-note">Bundle segmentation · ₹0.75/page</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/doc-ai/v1/job/classify</span><span class="endpoint-note">12 schemas + 2 presence labels · ₹0.50/page</span></div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/doc-ai/v1/job/{id}/status</span><span class="endpoint-note">Polls every 5 s → completed / partially_completed / failed / rejected</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/v2/chat/completions</span><span class="endpoint-note">Model <code>sarvam-105b</code> · ₹10/₹25 per 1M in/out tokens</span></div>
+
+          <h3>Retry Policy</h3>
+          <ul>
+            <li><strong><code>401</code> / <code>402</code>:</strong> Fail fast immediately (bad key or <code>insufficient_quota_error</code>) — never silently fall back to mock.</li>
+            <li><strong><code>429</code>:</strong> Honor <code>Retry-After</code> header (or wait 1 s if absent).</li>
+            <li><strong><code>5xx</code>:</strong> Backoff <code>1s → 2s</code>, maximum 3 total attempts within the 30-minute job budget.</li>
+          </ul>
+        </section>
+
+        <!-- 12. 12 Extraction Schemas -->
+        <section class="docs-section" id="extraction-schemas">
+          <h2>12 Extraction Schemas <a class="section-anchor" href="#extraction-schemas">#</a></h2>
+          <p>Sarvam Vision is tuned via strict JSON schemas, plain-language instructions (≤ 8,000 chars), explicit BCP-47 language codes, and per-type extraction mode (<code>basic</code> for forms/IDs/bills; <code>advanced</code> for multi-page context-heavy documents). Dates use <code>YYYY-MM-DD</code>, money uses plain INR numbers without commas, and IDs stay strings to preserve leading zeros.</p>
+
+          <div class="table-wrap">
+            <table class="docs-table">
+              <thead><tr><th>Schema Key</th><th>Mode</th><th>Domain</th><th>Core Extracted Fields</th></tr></thead>
+              <tbody>
+                <tr><td><code>loan_application</code></td><td><code>basic</code></td><td>Banking</td><td>applicant_name, pan, dob, loan_amount, purpose, monthly_income, employer, declared_emis, application_date</td></tr>
+                <tr><td><code>pan_card</code></td><td><code>basic</code></td><td>Banking</td><td>pan, name, father_name, dob</td></tr>
+                <tr><td><code>bank_statement</code></td><td><code>advanced</code></td><td>Banking</td><td>account_holder, account_number, bank_name, period_from/to, opening/closing_balance, transactions[]</td></tr>
+                <tr><td><code>payslip</code></td><td><code>basic</code></td><td>Banking</td><td>employee_name, employer, month, gross_pay, deductions_total, net_pay</td></tr>
+                <tr><td><code>rbi_circular</code></td><td><code>advanced</code></td><td>Banking</td><td>circular_no, issue_date, subject, clauses[]</td></tr>
+                <tr><td><code>sanction_letter</code></td><td><code>basic</code></td><td>Banking</td><td>sanctioned_amount, interest_rate, tenure_months, emi, sanction_date, loan_type, conditions[]</td></tr>
+                <tr><td><code>policy_schedule</code></td><td><code>advanced</code></td><td>Insurance</td><td>policy_number, insured_name, insurer, sum_insured, premium, start/end dates, term_years, clauses[]</td></tr>
+                <tr><td><code>claim_form</code></td><td><code>basic</code></td><td>Insurance</td><td>claim_number, policy_number, insured_name, diagnosis, admission/discharge dates, hospital, claimed_amount, claim_items[]</td></tr>
+                <tr><td><code>medical_bill</code></td><td><code>basic</code></td><td>Insurance</td><td>hospital, patient_name, bill_date, bill_number, items[], total_amount, discount, net_payable</td></tr>
+                <tr><td><code>contract</code></td><td><code>advanced</code></td><td>Legal</td><td>contract_title, party_a/b, effective_date, term_months, renewal_date, governing_law, payment_terms, clauses[]</td></tr>
+                <tr><td><code>legal_notice</code></td><td><code>basic</code></td><td>Legal</td><td>sender, recipient, notice_date, subject, demands[], deadline, amount_demanded</td></tr>
+                <tr><td><code>court_order</code></td><td><code>advanced</code></td><td>Legal</td><td>case_number, court, judge, order_date, parties[], orders[], status, next_hearing_date</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Additionally, <code>aadhaar</code> and <code>pep_declaration</code> are presence-only Classify labels (never Extract schemas).</p>
+        </section>
+
+        <!-- 13. Deterministic Rule Engine -->
+        <section class="docs-section" id="rules-engine">
+          <h2>Deterministic Rule Engine &amp; Routing <a class="section-anchor" href="#rules-engine">#</a></h2>
+          <p>All domain and cross-cutting rules are pure deterministic functions inside <code>src/rules.mjs</code>. Every raised flag carries a stable <code>subject</code>, <code>rule_id</code>, <code>severity</code> (<code>critical | warn | info</code>), human-readable <code>detail</code>, and cited <code>evidence_ids</code>.</p>
+
+          <h3>Confidence Band Auto-Routing</h3>
+          <div class="table-wrap">
+            <table class="docs-table">
+              <thead><tr><th>Band / Condition</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><code>confidence ≥ 0.90</code> (<code>AUTO_TRUST</code>)</td><td><span class="pill-badge pill-pass">Auto-Accept</span></td><td>Accepted automatically unless flagged by a deterministic conflict rule</td></tr>
+                <tr><td><code>0.60 ≤ confidence &lt; 0.90</code></td><td><span class="pill-badge pill-warn">Accept + Flag</span></td><td>Visible amber marker for optional spot check</td></tr>
+                <tr><td><code>confidence &lt; 0.60</code> (<code>REVIEW_BAND</code>)</td><td><span class="pill-badge pill-fail">Review Required</span></td><td>Blocks completion via <code>QC.CONF.01</code> and routes to human Review Queue</td></tr>
+                <tr><td><code>missing</code> / <code>unreadable</code> / conflict</td><td><span class="pill-badge pill-fail">Review Required</span></td><td>Never coerced to zero or guessed; routed explicitly</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Cross-Cutting Quality Gates</h3>
+          <ul>
+            <li><code>QC.CIT.01</code> — Blocks publication if any report value or answer lacks provenance.</li>
+            <li><code>QC.CONF.01</code> — Routes non-null fields below <code>0.60</code> or missing required inputs to review.</li>
+            <li><code>QC.CONF.02</code> — Marks failed OCR pages as <code>unreadable</code> (one flag per affected document).</li>
+            <li><code>QC.EVID.02</code> — Rejects any narrative or answer citing a non-existent evidence ID.</li>
+          </ul>
+        </section>
+
+        <!-- 14. 100 Dynamic Answer Types -->
+        <section class="docs-section" id="answer-types">
+          <h2>100 Dynamic Answer Types (A–K) <a class="section-anchor" href="#answer-types">#</a></h2>
+          <p>The Response Director maps every user question or analysis need to 1..n typed <code>AnswerSpec</code> objects validated against <code>src/answers.mjs</code>. Invalid specs automatically fall back to type <code>1</code> (<code>summary-table</code>) over verified evidence. Filter the complete registry below:</p>
+
+          <figure class="docs-figure">
+            <img src="assets/images/gallery-charts.jpg" alt="Pramaan gallery displaying 100 dynamic answer types including Sankey, donut, India choropleth, waterfall, quadrant, and flowchart">
+            <figcaption>All 100 types render offline via vendored ECharts 5.5.1, Mermaid 10.9.1, India GeoJSON, and custom HTML/SVG/Canvas.</figcaption>
+          </figure>
+
+          <div class="filter-bar" id="answer-types-filters" role="group" aria-label="Filter answer types by category">
+            <button type="button" class="filter-pill active" data-cat="ALL">All (100)</button>
+            <button type="button" class="filter-pill" data-cat="A">A · Tables</button>
+            <button type="button" class="filter-pill" data-cat="B">B · Compare</button>
+            <button type="button" class="filter-pill" data-cat="C">C · Time</button>
+            <button type="button" class="filter-pill" data-cat="D">D · Share</button>
+            <button type="button" class="filter-pill" data-cat="E">E · Dist</button>
+            <button type="button" class="filter-pill" data-cat="F">F · Corr</button>
+            <button type="button" class="filter-pill" data-cat="G">G · Flow</button>
+            <button type="button" class="filter-pill" data-cat="H">H · Tree</button>
+            <button type="button" class="filter-pill" data-cat="I">I · Geo</button>
+            <button type="button" class="filter-pill" data-cat="J">J · Text</button>
+            <button type="button" class="filter-pill" data-cat="K">K · KPI</button>
+          </div>
+          <div id="answer-types-count" style="font-size:12.5px;color:var(--ink-muted);margin-bottom:6px">Showing 100 of 100 types</div>
+          <div class="types-grid" id="answer-types-grid"></div>
+        </section>
+
+        <!-- 15. Security, DPDP & Audit Chain -->
+        <section class="docs-section" id="security-audit">
+          <h2>Security, DPDP &amp; Audit Chain <a class="section-anchor" href="#security-audit">#</a></h2>
+          <figure class="docs-figure">
+            <img src="assets/images/audit-security.jpg" alt="SHA-256 hash-chained audit ledger with Chain Verified shield badge and loopback privacy controls">
+            <figcaption>Append-only ledger inside node:sqlite with singleton audit_head row to detect both interior tampering and isolated tail deletion.</figcaption>
+          </figure>
+
+          <div class="code-block">
+            <div class="code-head">
+              <div class="code-label"><span class="code-dots"><span></span><span></span><span></span></span> Hash-Chain Formula</div>
+              <button class="copy-btn" type="button" data-copy-pre>Copy</button>
+            </div>
+            <pre><span class="tok-key">hash</span> = SHA-256( JSON([seq, ts, actor, action, target, sortedCompact(detail), prev_hash]) )
+<span class="tok-cmt">// Genesis prev_hash = 64 zeroes ("0000...0000")</span>
+<span class="tok-cmt">// Written atomically with BEGIN IMMEDIATE alongside state mutations</span></pre>
+          </div>
+
+          <ul>
+            <li><strong>Key safety:</strong> <code>SARVAM_API_KEY</code> is loaded solely from environment or <code>.env</code>, masked in health/audit output, and sent only to <code>https://api.sarvam.ai</code>.</li>
+            <li><strong>Data minimization:</strong> raw uploads staged under opaque IDs are deleted on terminal completion or failure unless <code>SARVAM_RETAIN_RAW=1</code> is set explicitly.</li>
+            <li><strong>Boundary:</strong> prototype binds strictly to <code>127.0.0.1</code>, validates Host/Origin, disables CORS, and rejects symlink/traversal escapes outside <code>web/</code>. Real personal data requires DPDP lawful basis, vendor retention verification, and access controls before live submission.</li>
+          </ul>
+        </section>
+
+        <!-- 16. Business Case -->
+        <section class="docs-section" id="business-case">
+          <h2>Cost Model &amp; Business Case <a class="section-anchor" href="#business-case">#</a></h2>
+          <p>All Sarvam Document AI rates are INR excl. GST (Classify ₹0.50, Split ₹0.75, Extract basic ₹1.00, Extract advanced ₹2.50, Parse ₹0.50 per page; Sarvam 105B ₹10/₹25 per 1M in/out tokens; + ₹3 infra constant per case). Mock reasoning budgets 1,500 in / 400 out tokens (₹0.025/task).</p>
+          <div class="table-wrap">
+            <table class="docs-table">
+              <thead><tr><th>Scenario</th><th>Pages</th><th>Doc AI (₹)</th><th>Total (₹)</th><th>Manual (₹)</th><th>Savings</th></tr></thead>
+              <tbody>
+                <tr><td><code>loan</code></td><td>7 (4b / 3a)</td><td>15.00</td><td><strong>18.03</strong></td><td>500</td><td><span class="pill-badge pill-pass">96.4%</span></td></tr>
+                <tr><td><code>hindi_stmt</code></td><td>2 (1b / 1a)</td><td>4.50</td><td><strong>7.53</strong></td><td>450</td><td><span class="pill-badge pill-pass">98.3%</span></td></tr>
+                <tr><td><code>claim</code></td><td>5 (3b / 2a)</td><td>10.50</td><td><strong>13.53</strong></td><td>300</td><td><span class="pill-badge pill-pass">95.5%</span></td></tr>
+                <tr><td><code>contract</code></td><td>6 (6a + 2 parse)</td><td>19.00</td><td><strong>22.03</strong></td><td>6,000</td><td><span class="pill-badge pill-pass">99.6%</span></td></tr>
+                <tr><td><code>hindi_notice</code></td><td>3 (1b/2a + 3 parse)</td><td>9.00</td><td><strong>12.05</strong></td><td>750</td><td><span class="pill-badge pill-pass">98.4%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Target SaaS pricing: ₹75–₹150 per loan file, ₹60–₹120 per claim, ₹250–₹500 per contract, or ₹25,000–₹50,000/month unlimited mid-volume seat licence.</p>
+        </section>
+
+        <!-- 17. REST API Reference -->
+        <section class="docs-section" id="api-reference">
+          <h2>REST API Reference <a class="section-anchor" href="#api-reference">#</a></h2>
+          <p>Local base URL: <code>http://127.0.0.1:4310</code>. Request body cap: 50 MiB.</p>
+
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/health</span><span class="endpoint-note">Provider, LLM mode, audit chain status</span></div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/demo</span><span class="endpoint-note">List 5 scenarios &amp; files</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/api/demo/{scenario}</span><span class="endpoint-note">Run scenario end-to-end</span></div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/cases</span><span class="endpoint-note">List cases newest first</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/api/cases</span><span class="endpoint-note">Create case (multipart or JSON)</span></div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/cases/{id}</span><span class="endpoint-note">Case, evidence, report &amp; Q&amp;A history</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/api/cases/{id}/run</span><span class="endpoint-note">Execute pipeline (idempotent on terminal)</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/api/cases/{id}/ask</span><span class="endpoint-note">Dynamic Q&amp;A → 1..n AnswerSpecs</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/api/cases/{id}/review</span><span class="endpoint-note">Approve / reject / correct flag</span></div>
+          <div class="endpoint-row"><span class="method-badge method-post">POST</span><span class="endpoint-path">/api/cases/{id}/export</span><span class="endpoint-note">Export audited JSON report</span></div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/cases/{id}/audit</span><span class="endpoint-note">Case audit entries &amp; chain state</span></div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/audit</span><span class="endpoint-note">Latest 100 global audit events</span></div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/audit/verify</span><span class="endpoint-note">Verify full SHA-256 chain</span></div>
+          <div class="endpoint-row"><span class="method-badge method-get">GET</span><span class="endpoint-path">/api/gallery/samples</span><span class="endpoint-note">All 100 sample AnswerSpecs</span></div>
+        </section>
+
+        <!-- 18. Error Codes & Verification Gates -->
+        <section class="docs-section" id="error-codes">
+          <h2>Error Codes &amp; Verification Gates <a class="section-anchor" href="#error-codes">#</a></h2>
+          <div class="table-wrap">
+            <table class="docs-table">
+              <thead><tr><th>HTTP</th><th>Code</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>400</code></td><td><code>INVALID_INPUT</code></td><td>Bad JSON, unsupported file type/domain, missing manifest, &gt; 50 MiB</td></tr>
+                <tr><td><code>401</code></td><td><code>UNAUTHORIZED</code></td><td>Invalid <code>SARVAM_API_KEY</code></td></tr>
+                <tr><td><code>402</code></td><td><code>INSUFFICIENT_CREDITS</code></td><td>Empty Sarvam quota — fails fast</td></tr>
+                <tr><td><code>404</code></td><td><code>NOT_FOUND</code></td><td>Unknown case, flag, scenario, or type id</td></tr>
+                <tr><td><code>409</code></td><td><code>CONFLICT</code></td><td>Invalid lifecycle state or stale review revision</td></tr>
+                <tr><td><code>429</code></td><td><code>RATE_LIMITED</code></td><td>Rate limit hit after retries</td></tr>
+                <tr><td><code>502</code></td><td><code>PROVIDER_ERROR</code></td><td>Upstream Document AI / LLM failure</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head">
+              <div class="code-label"><span class="code-dots"><span></span><span></span><span></span></span> CLI Verification Gates</div>
+              <button class="copy-btn" type="button" data-copy-pre>Copy</button>
+            </div>
+            <pre><span class="tok-cmd">npm test</span>    <span class="tok-cmt"># node --test (offline mock suites; live Sarvam tests skip without key)</span>
+<span class="tok-cmd">npm run eval</span> <span class="tok-cmt"># Generates reports/eval-report.md (F1 ≥ 0.99, citations 100%, routing 100%)</span>
+<span class="tok-cmd">npm run demo</span> <span class="tok-cmt"># Runs all 5 scenarios + B1–B11 outputs + cost comparison table</span>
+<span class="tok-cmd">npm start</span>   <span class="tok-cmt"># Serves UI at http://127.0.0.1:4310</span></pre>
+          </div>
+        </section>
+
+        <!-- Bottom Pager -->
+        <nav class="docs-pager" aria-label="Next pages">
+          <a class="pager-card" href="index.html">
+            <small>← Previous</small>
+            <strong>Main Product Page</strong>
+          </a>
+          <a class="pager-card next" href="setup.html">
+            <small>Next Step →</small>
+            <strong>Local Host Setup Wizard</strong>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right On-This-Page TOC Sidebar -->
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#overview" class="active">Overview &amp; Vision</a></li>
+        <li><a href="#quickstart">Quickstart &amp; Modes</a></li>
+        <li><a href="#architecture">Extraction-First Pipeline</a></li>
+        <li><a href="#evidence-model">Evidence Model</a></li>
+        <li><a href="#repo-layout">Repository Layout</a></li>
+        <li><a href="#domains">All 11 Domain Outputs</a></li>
+        <li><a href="#domain-banking">Banking Suite</a></li>
+        <li><a href="#domain-insurance">Insurance Suite</a></li>
+        <li><a href="#domain-legal">Legal Suite</a></li>
+        <li><a href="#samples">Sample Scenarios</a></li>
+        <li><a href="#sarvam-integration">Sarvam API Rules</a></li>
+        <li><a href="#extraction-schemas">12 Extraction Schemas</a></li>
+        <li><a href="#rules-engine">Rules Engine</a></li>
+        <li><a href="#answer-types">100 Answer Types</a></li>
+        <li><a href="#security-audit">Security &amp; Audit</a></li>
+        <li><a href="#business-case">Cost Model</a></li>
+        <li><a href="#api-reference">REST API Reference</a></li>
+        <li><a href="#error-codes">Errors &amp; Gates</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- ⌘K Search Modal -->
+  <div class="search-modal" id="docs-search-modal" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="docs-search-input" placeholder="Search documentation (e.g. Sarvam, schema, RBI, audit, sankey)…" autocomplete="off">
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div class="search-results" id="docs-search-results"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/docs.js"></script>
+</body>
+</html>
