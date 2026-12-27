@@ -11,7 +11,7 @@ hash-chained audit trail.
 
 Zero npm dependencies, no build step, plain Node ≥ 22.13 built-ins. Mock mode runs
 end-to-end with no API key; the same pipeline runs against the real Sarvam APIs when
-`SARVAM_API_KEY` is set.
+explicitly enabled with `npm run start:live`.
 
 > Status: **BUILT — all verification gates green.** See [Verification](#verification)
 > below for the exact commands and results.
@@ -35,20 +35,30 @@ npm run demo       # all 5 scenarios, all 11 domain outputs (B1–B11), cost tab
 
 ## API key (real Sarvam mode)
 
-Paste your subscription key into **`D:\Forge\.env`** (create it by copying
-`.env.example`), exactly like this:
+Keep SARVAM_API_KEY in the environment or local .env only. A saved key alone does
+not enable spending. With the default PRAMAAN_PROVIDER=auto or mock, npm start
+stays offline. PRAMAAN_PROVIDER=sarvam explicitly enables paid mode on every start.
+Check /health before running a case. Restart older processes to apply this change.
 
-```ini
-SARVAM_API_KEY=your-key-here
-```
+| Command | External usage |
+| --- | --- |
+| `npm test`, `npm run eval`, `npm run demo` | Offline, including when a key exists |
+| `npm run eval -- --estimate` | Local price preview for 16 sample documents |
+| `npm run eval -- --estimate --file=pan_card.pdf` | Local preview of one ₹1 extraction |
+| `npm run eval -- --live --file=pan_card.pdf --max-inr=1` | Paid single-file accuracy check |
+| `npm run test:live` | Paid PAN extraction and one chat request |
+| `npm run start:live` | Live workbench for this session, with paid-action prompts |
 
-- The key is read **only** from env/`.env` (`src/config.mjs`) — never stored in
-  code, never logged; it is masked in audit details and health output.
-- With a key present the provider defaults to `sarvam`: the header health chip and
-  `GET /health` then show `provider: sarvam`.
-- Live verification: `npm test` runs the two live Sarvam tests (one extract, one
-  chat call) automatically; `npm run eval -- --live` appends a live extraction
-  accuracy pass to `reports/eval-report.md`.
+Use --scenario=claim or another scenario id to narrow evaluation. Full live
+evaluation estimates ₹44 before tax for extraction alone. --max-inr checks the
+estimate before evaluation. It cannot enforce a provider billing limit. Live
+evaluation stops on the first provider failure and always measures fresh results.
+
+In the single-user workbench, identical live document jobs share in-flight requests
+and reuse successful results for 15 minutes in memory (64 entries). Matching requires
+the same file bytes, name, operation, model, schema and options. Restart to clear.
+A new case may still use paid chat. Reopening a completed report and correcting
+evidence use no new provider requests. Mock costs model live processing and infrastructure.
 
 ## Repository layout
 
@@ -59,7 +69,7 @@ samples/        5 committed scenarios: documents, sidecars, golden expectations
 tests/          unit + integration suites (node:test)
 eval/           accuracy harness → reports/eval-report.md
 tools/          demo.mjs (terminal walkthrough), sample generators
-docs/           normative specification (17 documents — read in the README order below)
+docs/           normative specification (15 documents — read in the README order below)
 data/           runtime DB (auto-created), uploads
 ```
 
@@ -69,7 +79,7 @@ All four gates pass on a clean checkout (fresh copy without `data/`, `reports/` 
 `.env`):
 
 ```bash
-npm test          # 86 tests: 84 pass, 0 fail, 2 skipped (live Sarvam — need key)
+npm test          # offline suites, two paid checks skipped
 npm run eval      # F1 ≥ 0.99/doc · citation coverage 100% · routing recall 100% ·
                   # audit chain OK → reports/eval-report.md, exit 0
 npm run demo      # all 5 scenarios, 11/11 domain outputs, cost table, audit OK, exit 0

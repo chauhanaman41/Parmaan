@@ -41,7 +41,8 @@ function computeHash(seq, ts, actor, action, target, detailJson, prevHash) {
 
 export function record(actor, action, target, detail) {
   const detailJson = sortedStringify(detail || {});
-  db.exec('BEGIN IMMEDIATE');
+  // SAVEPOINT is atomic alone and nests inside document writes on Node 22.
+  db.exec('SAVEPOINT audit_record');
   try {
     const max = db.prepare('SELECT COALESCE(MAX(seq),0) AS m FROM audit').get().m;
     const seq = max + 1;
@@ -51,10 +52,10 @@ export function record(actor, action, target, detail) {
     db.prepare('INSERT INTO audit (seq, ts, actor, action, target, detail_json, prev_hash, hash) VALUES (?,?,?,?,?,?,?,?)')
       .run(seq, ts, actor, action, target, detailJson, prev, hash);
     db.prepare('INSERT OR REPLACE INTO audit_head (id, last_seq, last_hash) VALUES (0, ?, ?)').run(seq, hash);
-    db.exec('COMMIT');
+    db.exec('RELEASE audit_record');
     return { seq, ts, actor, action, target, detail: detail || {}, detail_json: detailJson, prev_hash: prev, hash };
   } catch (e) {
-    db.exec('ROLLBACK');
+    db.exec('ROLLBACK TO audit_record; RELEASE audit_record');
     throw e;
   }
 }

@@ -48,6 +48,8 @@ test('api: demo registry lists the five scenarios with descriptions and files', 
   const r = await req('GET', '/api/demo');
   assert.equal(r.status, 200);
   assert.equal(r.json.scenarios.length, 5);
+  assert.equal(r.json.provider, 'mock');
+  assert.deepEqual(r.json.scenarios.map(s => s.document_inr), [15, 4.5, 10.5, 19, 9]);
   assert.deepEqual(r.json.scenarios.map((s) => s.id), ['loan', 'hindi_stmt', 'claim', 'contract', 'hindi_notice']);
   for (const s of r.json.scenarios) {
     assert.ok(s.name && s.description && s.domain && Array.isArray(s.files) && s.files.length > 0, JSON.stringify(s));
@@ -173,7 +175,7 @@ test('api: review correct supersedes evidence and recomputes the report', async 
   const flag = got.json.report.flags.find((f) => f.id === target.id);
   assert.equal(flag.status, 'corrected');
   assert.ok(got.json.report.answers.length >= 8, 'report recomputed after correction');
-  assert.ok(got.json.report.cost.total_inr > 0);
+  assert.deepEqual(got.json.report.cost, report.cost, 'correction retains the existing ledger without new charges');
 });
 
 test('api: export returns the report as an attachment and audits its digest', async () => {

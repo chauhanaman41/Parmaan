@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  ROOT_DIR, DATA_DIR, SAMPLES_DIR, SARVAM_LLM_PRICE_IN, SARVAM_LLM_PRICE_OUT,
+  ROOT_DIR, DATA_DIR, SAMPLES_DIR, SARVAM_LLM_PRICE_IN, SARVAM_LLM_PRICE_OUT, SARVAM_PRICES,
 } from './config.mjs';
 import { record, verifyChain, db } from './audit.mjs';
 import { nowIso, sha256FileBuf, sha256File } from './util.mjs';
@@ -16,6 +16,7 @@ import {
   questionsOf, Store,
 } from './evidence.mjs';
 import { stageScenario, runCase, scenarios } from './pipeline.mjs';
+import { schemaFor } from './schemas.mjs';
 import { detectIntent, buildAnswers } from './director.mjs';
 import { allTypes, sampleAnswerSpec, typeById } from './answers.mjs';
 import { makeAnswer } from './domains/helpers.mjs';
@@ -279,11 +280,17 @@ const DEMO_DESCRIPTIONS = {
 function demoScenarios() {
   return scenarios().map((s) => {
     let files = [];
+    let document_inr = null;
     try {
       const sidecar = JSON.parse(readFileSync(join(ROOT_DIR, s.dir, 'sidecar.json'), 'utf8'));
       files = Object.keys(sidecar.documents || {});
+      document_inr = Object.values(sidecar.documents).reduce((total, doc) => {
+        const mode = schemaFor(doc.type).mode;
+        const parse = ['court_order', 'legal_notice'].includes(doc.type) ? SARVAM_PRICES.parse : 0;
+        return total + doc.pages * (SARVAM_PRICES.classify + SARVAM_PRICES['extract_' + mode] + parse);
+      }, 0);
     } catch { /* registry dir is trusted; keep [] */ }
-    return { id: s.id, name: s.name, description: DEMO_DESCRIPTIONS[s.id] || '', domain: s.domain, files };
+    return { id: s.id, name: s.name, description: DEMO_DESCRIPTIONS[s.id] || '', domain: s.domain, files, document_inr };
   });
 }
 
@@ -315,6 +322,7 @@ function appendAskCost(caseId, ledger) {
   cost.total_inr = round6((cost.total_inr || 0) + delta);
   report.cost = cost;
   updateCase(caseId, { report_json: report, cost_json: cost });
+  record('pipeline', 'cost.updated', caseId, { jobs: ledger.tasks, llm_inr: delta, provider: providerKind() });
 }
 
 async function askHandler(caseId, body, requestId) {
@@ -352,27 +360,26 @@ async function askHandler(caseId, body, requestId) {
       evidence: evs,
     })];
   } else {
-    // Director: LLM pick in real mode, keyword rules in mock; data is built
-    // deterministically from the evidence store either way (ARCHITECTURE §5).
+    // Request model selection only when local intent detection falls back.
     const evidence = store.evidence();
-    let typeIds = null;
-    if (llmKind === 'sarvam-105b') {
+    let typeIds = detectIntent(question).type_ids;
+    if (llmKind === 'sarvam-105b' && typeIds[0] === 1) {
       const pick = await reason('director_pick', evidence, {
         question,
         typeHints: allTypes().map((t) => ({ id: t.id, name: t.name, when: t.when })),
         ledger,
       });
       const picked = Array.isArray(pick?.json?.type_ids) ? pick.json.type_ids : [];
-      typeIds = picked.filter((t) => Number.isInteger(t) && t >= 1 && t <= 100);
+      const valid = picked.filter((t) => Number.isInteger(t) && t >= 1 && t <= 100);
+      if (valid.length) typeIds = [...new Set(valid)];
     }
-    if (!typeIds || !typeIds.length) typeIds = detectIntent(question).type_ids;
     answers = buildAnswers(typeIds, store, { domain: row.domain, question });
 
     const cited = new Set(answers.flatMap((a) => (a.provenance || []).map((p) => p.evidence_id)));
     const citedEv = evidence.filter((e) => cited.has(e.id));
     if (citedEv.length) {
       const language = targetLang || (store.documents().some((d) => d.language === 'hi-IN') ? 'hi-IN' : 'en-IN');
-      const res = await reason('narrative', citedEv, { language, ledger });
+      const res = await reason('narrative', citedEv, { language, ledger, question });
       if (res?.text) answers[0].narrative = res.text;
     }
   }
@@ -430,7 +437,7 @@ async function recomputeAfterCorrection(caseId) {
   db.prepare('DELETE FROM answers WHERE case_id = ? AND question_id IS NULL').run(caseId);
   db.prepare("DELETE FROM flags WHERE case_id = ? AND status = 'open'").run(caseId);
   updateCase(caseId, {
-    status: 'intake', stage: 'intake', report_json: null, cost_json: null,
+    status: 'intake', stage: 'intake', report_json: null,
     summary_json: null, completed_at: null, error: null,
   });
   await runOnce(caseId);
@@ -601,7 +608,7 @@ export async function handle({ method, path, body, parts, requestId }) {
   }
 
   if (seg[1] === 'demo') {
-    if (seg.length === 2 && method === 'GET') return json(200, { scenarios: demoScenarios() });
+    if (seg.length === 2 && method === 'GET') return json(200, { provider: providerKind(), scenarios: demoScenarios() });
     if (seg.length === 3 && method === 'POST') return demoRunHandler(seg[2], requestId);
   }
 

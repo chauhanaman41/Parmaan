@@ -64,7 +64,7 @@ considered" exists so the reasoning is auditable (evaluation quality).
 
 | # | Decision | Decision | Rationale |
 | --- | --- | --- | --- |
-| B1 | Demo runtime | Mock provider by default; real Sarvam when `SARVAM_API_KEY` set; `/health` exposes which | The evaluation must work with zero setup; the Sarvam integration must still be demonstrably real |
+| B1 | Demo runtime | Mock provider by default; real Sarvam only via `npm run start:live` or explicit sarvam mode with a key; `/health` exposes which | The evaluation must work with zero setup; the Sarvam integration must still be demonstrably real |
 | B2 | Cost model | Ledger computes Sarvam page/token costs from the official price tables + `INFRA_PER_CASE_INR=3`; prints manual comparison from `docs/BUSINESS_CASE.md` §2 | Numbers are reproducible from the run itself, not asserted |
 | B3 | Port | 4310 (non-privileged, unlikely to collide) | Arbitrary but fixed; documented everywhere |
 | B4 | Gallery | `GET /api/gallery/samples` serves all 100 sample AnswerSpecs from `answers.mjs` | One endpoint proves the full dynamic-answer capability offline |
@@ -73,10 +73,16 @@ considered" exists so the reasoning is auditable (evaluation quality).
 
 - S9. Use Node.js 22.13.0 or later for [unflagged SQLite](https://nodejs.org/api/sqlite.html). PowerShell orchestrates optional Hindi regeneration to respect the Node module allowlist. Fixture and REST suites have dedicated files for independent phase checkpoints.
 - E5. The enumerated B1–B11 checklist fixes scope. The five normal mock cases cover all eleven deliverables and twelve distinct answer types. The exact assertions in SAMPLE_DOCUMENTS §10 take precedence over shorter walkthrough highlights. Phase 2 creates fixtures before providers and pipeline tests.
-- E6. Use synthetic mock payloads. No credentials or provider calls are needed for the offline gate. PRAMAAN_PROVIDER defaults to auto. Explicit mock overrides a key for app runs. Explicit sarvam without a key fails configuration. The isolated live suite requires a key. Never silently switch a failed live case to mock.
+- E6. Use synthetic mock payloads. No credentials or provider calls are needed for the offline gate. PRAMAAN_PROVIDER defaults to auto, which stays offline. The explicit start:live command overrides this choice for one server session. Explicit sarvam without a key fails configuration. The isolated live suite requires npm run test:live and a key. Never silently switch a failed live case to mock.
 - P6. Classify every page for cost estimation. Bind Parse, translation, segmentation, partial failures and batch limits to API_CONTRACTS §§7–8. Default to one logical document per file. Use the same evidence aggregations regardless of director provider.
 - T7. The blocking review queue and answer markers follow RULES_ENGINE §6. Every correction creates a fresh report revision. Retain originals as evidence records. Raw file retention is independent.
 - B5. The fixed ledger examples in BUSINESS_CASE §2 are estimates for unmodified scenarios. Report live usage separately. The synthetic circular and clinical benchmarks are test policies only.
+
+## Credit controls
+
+E7. Use tests/spending.test.mjs with intercepted HTTP to exercise paid paths offline. Do not inject artificial delay. Live eval is fresh, requires a preflight budget, supports file and scenario filters, and stops on the first provider error. See README for commands.
+
+P7. In the local single-user server, share identical in-flight jobs and retain up to 64 successful normalized results in memory for 15 minutes. Keep original job ids and record reuse. Never charge reused pages twice. Use deterministic intent matching before paid selection. Local corrections regenerate from reviewed evidence while preserving historical charges. Use the existing Sarvam model for live prose.
 
 ## Verification boundaries
 

@@ -264,7 +264,7 @@ Set language to en-IN by default and override from each file before submission. 
 3. Schema changes (new field, better description, mode switch) must be justified by
    an eval delta and recorded in `docs/DECISIONS.md` (new entry, not an edit of an
    old decision).
-4. Explicit live eval (`npm run eval -- --live` with `SARVAM_API_KEY`) additionally prints per-field confidence
+4. Explicit live eval (`npm run eval -- --live --max-inr=44` with `SARVAM_API_KEY`) additionally prints per-field confidence
    distributions from live runs to validate the review thresholds.
 
 ## 6. Accuracy targets

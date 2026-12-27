@@ -23,6 +23,9 @@ function loadDotEnv() {
   }
 }
 loadDotEnv();
+if (process.argv[1] === join(ROOT_DIR, 'src', 'server.mjs') && process.argv.includes('--live')) {
+  process.env.PRAMAAN_PROVIDER = 'sarvam';
+}
 
 export const DATA_DIR = join(ROOT_DIR, 'data');
 export const SAMPLES_DIR = join(ROOT_DIR, 'samples');
@@ -52,15 +55,16 @@ export const SARVAM_LLM_PRICE_OUT = 25;
 export const INFRA_PER_CASE_INR = 3;
 
 export function providerMode() {
-  const p = process.env.PRAMAAN_PROVIDER;
-  if (p === 'mock') return 'mock';
+  const p = process.env.PRAMAAN_PROVIDER || 'auto';
+  // A saved key is not permission to spend credits during development.
+  if (p === 'mock' || p === 'auto') return 'mock';
   if (p === 'sarvam') {
     if (!SARVAM_API_KEY) {
       throw new Error('PRAMAAN_PROVIDER=sarvam requires SARVAM_API_KEY to be set');
     }
     return 'sarvam';
   }
-  return SARVAM_API_KEY ? 'sarvam' : 'mock';
+  throw new Error('PRAMAAN_PROVIDER must be mock, auto or sarvam');
 }
 
 mkdirSync(DATA_DIR, { recursive: true });

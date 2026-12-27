@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HOST, PORT, WEB_DIR } from './config.mjs';
+import { HOST, PORT, WEB_DIR, providerMode } from './config.mjs';
 import { id, parseMultipartBody } from './util.mjs';
 import { listCases, updateCase } from './evidence.mjs';
 import { record } from './audit.mjs';
@@ -75,6 +75,11 @@ export function startServer({ host = HOST, port = PORT } = {}) {
   const server = createServer(async (req, res) => {
     const requestId = id('req');
     const method = req.method || 'GET';
+    if (method === 'POST' && req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) {
+      res.writeHead(403);
+      res.end();
+      return;
+    }
     let pathname;
     try { pathname = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`).pathname; } catch { pathname = '/'; }
     try {
@@ -122,5 +127,6 @@ export function startServer({ host = HOST, port = PORT } = {}) {
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   startServer();
-  console.log(`Pramaan listening on http://${HOST}:${PORT}`);
+  const mode = providerMode() === 'sarvam' ? 'LIVE Sarvam • requests may spend credits' : 'Mock • no credits';
+  console.log(`Pramaan listening on http://${HOST}:${PORT} • ${mode}`);
 }

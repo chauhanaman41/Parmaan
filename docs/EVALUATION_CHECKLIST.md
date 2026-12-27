@@ -8,7 +8,7 @@ is the acceptance gate for evaluation quality.
 
 | # | Criterion | Implementation | Evidence (run/see) |
 | --- | --- | --- | --- |
-| A1 | Working prototype using Sarvam Document AI | `src/providers/sarvam.mjs` drives Classify/Extract/Parse/Translate job APIs with polling, retries, idempotency; every document step goes through it in real mode | `npm start` with `SARVAM_API_KEY`; `/health` shows `provider: sarvam`; rerun `loan` scenario — report identical in shape, values carry live Sarvam annotations. Mock mode replays synthetic fixtures (parity tests) |
+| A1 | Working prototype using Sarvam Document AI | `src/providers/sarvam.mjs` drives Classify/Extract/Parse/Translate job APIs with polling, retries, idempotency; every document step goes through it in real mode | `npm run start:live` with `SARVAM_API_KEY`; `/health` shows `provider: sarvam`; rerun `loan` scenario — report identical in shape, values carry live Sarvam annotations. Mock mode replays synthetic fixtures (parity tests) |
 | A2 | English + ≥ 1 Indian language | Hindi scenarios (`hindi_stmt`, `hindi_notice`) with Devanagari documents, `language: hi-IN` extraction, Hindi narratives | Demo tab runs both Hindi scenarios; gallery + reports show correct Devanagari |
 | A3 | Accuracy measured on realistic samples | `eval/harness.mjs` vs `golden.json`: field precision/recall/F1, per-document exact match, citation coverage, calibration table | `npm run eval` → `reports/eval-report.md` with per-field numbers; exit 0 |
 | A4 | Confidence scores | Every evidence record carries Sarvam annotation confidence; every AnswerSpec carries aggregated confidence | Confidence badges on every answer card; degraded-field eval shows `<60%` → `REVIEW REQUIRED` |

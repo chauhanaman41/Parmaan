@@ -116,16 +116,19 @@ export async function runCase(caseId, { degrade = null } = {}) {
   updateCase(caseId, { status: 'running', stage: 'classify', error: null });
   record('pipeline', 'case.run', caseId, { degrade: degrade ? Object.keys(degrade) : null });
 
-  const ledger = { tasks: 0, input_tokens: 0, output_tokens: 0, estimated: false };
+  const previousCost = existing.cost_json ? JSON.parse(existing.cost_json) : null;
+  const ledger = { tasks: 0, input_tokens: 0, output_tokens: 0, estimated: false, localRevision: !!previousCost };
   const parseTexts = {};
   let pages = 0;
   let classifyInr = 0;
   let extractInr = 0;
   let parseInr = 0;
+  let reusedJobs = 0;
 
   try {
     // 1–3. Classify → extract → evidence (per document, ordered).
     for (const doc of documentsOf(caseId)) {
+      if (previousCost) continue;
       const filePath = resolveDocumentFile(doc);
       if (!filePath) throw new Error(`document file not found: ${doc.filename}`);
       const file = readFileSync(filePath);
@@ -134,16 +137,20 @@ export async function runCase(caseId, { degrade = null } = {}) {
 
       let type = doc.type;
       if (!doc.classify_json) {
-        const cls = await providers.classify(file, { filename: doc.filename });
+        const cls = await providers.classify(file, {
+          filename: doc.filename, language: doc.language,
+          categories: Object.keys(TYPE_DOMAIN).map((type) => ({ type, description: type.replaceAll('_', ' ') })),
+        });
         if ((type === 'unknown' || !type) && cls.type) type = cls.type;
         updateDocument(doc.id, {
           type, classify_json: cls, job_id: cls.job_id || doc.job_id,
           model: cls.model || doc.model || null,
         });
         record('pipeline', 'doc.classified', doc.id, {
-          type, confidence: cls.confidence, job_id: cls.job_id,
+          type, confidence: cls.confidence, job_id: cls.job_id, reused: !!cls.reused,
         });
-        classifyInr += (doc.pages || 1) * SARVAM_PRICES.classify;
+        if (cls.reused) reusedJobs++;
+        else classifyInr += (cls.usage?.pages_processed || doc.pages || 1) * SARVAM_PRICES.classify;
       }
       pages += doc.pages || 1;
 
@@ -159,35 +166,47 @@ export async function runCase(caseId, { degrade = null } = {}) {
             idempotency_key: `${caseId}:${doc.id}`,
           });
           const usedPages = res.usage?.pages_processed ?? doc.pages ?? 1;
-          extractInr += usedPages * (schema.mode === 'advanced'
+          const actualPages = res.usage?.pages_total || usedPages || doc.pages || 1;
+          pages += actualPages - (doc.pages || 1);
+          if (res.reused) reusedJobs++;
+          else extractInr += usedPages * (schema.mode === 'advanced'
             ? SARVAM_PRICES.extract_advanced
             : SARVAM_PRICES.extract_basic);
-          record('pipeline', 'extraction.completed', doc.id, {
-            op: 'extract', job_id: res.job_id, model: SARVAM_VISION_MODEL,
-            mode: schema.mode, language: doc.language, pages: usedPages,
-            field_count: Object.keys(res.annotations || {}).length,
-          });
-          for (const [path, ann] of Object.entries(res.annotations || {})) {
-            const value = deepGet(res.result, path);
-            const finalValue = value === undefined ? null : value;
-            const sources = Array.isArray(ann?.sources) ? ann.sources : [];
-            addEvidence({
-              caseId, docId: doc.id, fieldPath: path, value: finalValue,
-              confidence: Number(ann?.confidence ?? 0),
-              page: sources[0]?.page_num ?? null,
-              bboxNorm: sources[0]?.bbox_norm ?? null,
-              span: finalValue == null ? null : String(finalValue),
-              spanKind: finalValue == null ? null : 'extracted_value',
-              status: statusFor(finalValue, Number(ann?.confidence ?? 0)),
-              jobId: res.job_id, model: SARVAM_VISION_MODEL, mode: schema.mode,
-              language: doc.language, extractedAt: nowIso(),
-              rawCandidate: finalValue == null ? null : finalValue,
+          // Commit the document and its audit entry together instead of syncing each field.
+          db.exec('BEGIN IMMEDIATE');
+          try {
+            record('pipeline', 'extraction.completed', doc.id, {
+              op: 'extract', job_id: res.job_id, model: SARVAM_VISION_MODEL,
+              mode: schema.mode, language: doc.language, pages: usedPages,
+              field_count: Object.keys(res.annotations || {}).length, reused: !!res.reused,
             });
+            for (const [path, ann] of Object.entries(res.annotations || {})) {
+              const value = deepGet(res.result, path);
+              const finalValue = value === undefined ? null : value;
+              const sources = Array.isArray(ann?.sources) ? ann.sources : [];
+              addEvidence({
+                caseId, docId: doc.id, fieldPath: path, value: finalValue,
+                confidence: Number(ann?.confidence ?? 0),
+                page: sources[0]?.page_num ?? null,
+                bboxNorm: sources[0]?.bbox_norm ?? null,
+                span: finalValue == null ? null : String(finalValue),
+                spanKind: finalValue == null ? null : 'extracted_value',
+                status: statusFor(finalValue, Number(ann?.confidence ?? 0)),
+                jobId: res.job_id, model: SARVAM_VISION_MODEL, mode: schema.mode,
+                language: doc.language, extractedAt: nowIso(),
+                rawCandidate: finalValue == null ? null : finalValue,
+              });
+            }
+            updateDocument(doc.id, {
+              extract_usage_json: res.usage || null,
+              pages: actualPages,
+              pages_failed: res.usage?.pages_failed || 0,
+            });
+            db.exec('COMMIT');
+          } catch (error) {
+            db.exec('ROLLBACK');
+            throw error;
           }
-          updateDocument(doc.id, {
-            extract_usage_json: res.usage || null,
-            pages_failed: res.usage?.pages_failed || 0,
-          });
         }
         // Parse full text where explanations need it (DECISIONS P1).
         if (PARSE_TYPES.has(type)) {
@@ -195,9 +214,10 @@ export async function runCase(caseId, { degrade = null } = {}) {
             filename: doc.filename, language: doc.language,
           });
           parseTexts[doc.id] = parsed.markdown || '';
-          parseInr += (doc.pages || 1) * SARVAM_PRICES.parse;
+          if (parsed.reused) reusedJobs++;
+          else parseInr += (parsed.usage?.pages_processed || doc.pages || 1) * SARVAM_PRICES.parse;
           record('pipeline', 'extraction.completed', doc.id, {
-            op: 'parse', job_id: parsed.job_id, model: SARVAM_VISION_MODEL,
+            op: 'parse', job_id: parsed.job_id, model: SARVAM_VISION_MODEL, reused: !!parsed.reused,
             language: doc.language, pages: doc.pages,
           });
         }
@@ -320,8 +340,10 @@ export async function runCase(caseId, { degrade = null } = {}) {
       ledger.input_tokens * SARVAM_LLM_PRICE_IN / 1_000_000
       + ledger.output_tokens * SARVAM_LLM_PRICE_OUT / 1_000_000,
     );
-    const cost = {
+    const cost = previousCost || {
       pages,
+      provider: providers.kind(),
+      reused_jobs: reusedJobs,
       classify_inr: round6(classifyInr),
       extract_inr: round6(extractInr),
       parse_inr: round6(parseInr),

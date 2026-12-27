@@ -2,7 +2,7 @@
 // Auth: header `api-subscription-key` (Authorization: Bearer is INVALID for Document AI).
 import { readFileSync } from 'node:fs';
 import { SARVAM_API_KEY, SARVAM_BASE_URL, SARVAM_VISION_MODEL, SARVAM_LLM_MODEL } from '../config.mjs';
-import { poll, sleep } from '../util.mjs';
+import { poll, sleep, id } from '../util.mjs';
 
 export const kind = 'sarvam';
 
@@ -48,8 +48,9 @@ async function submitWithRetry(endpoint, form, extraHeaders = {}) {
       return await submit(endpoint, form, extraHeaders);
     } catch (e) {
       last = e;
-      if (e.code === 'UNAUTHORIZED' || e.code === 'INSUFFICIENT_CREDITS') throw e;
-      const wait = e.code === 'RATE_LIMITED' ? (e.retryAfter * 1000 || 1000) : ([0, 1000, 2000][attempt] ?? 2000);
+      if (attempt === 2 || (e.status !== 429 && e.status < 500) ||
+          (!e.status && !extraHeaders['Idempotency-Key'])) throw e;
+      const wait = e.code === 'RATE_LIMITED' ? (e.retryAfter * 1000 || 1000) : 1000 * 2 ** attempt;
       await sleep(wait);
     }
   }
@@ -69,8 +70,8 @@ async function getJson(endpoint) {
       return body;
     } catch (e) {
       last = e;
-      if (e.code === 'UNAUTHORIZED' || e.code === 'INSUFFICIENT_CREDITS') throw e;
-      const wait = e.code === 'RATE_LIMITED' ? (e.retryAfter * 1000 || 1000) : ([0, 1000, 2000][attempt] ?? 2000);
+      if (attempt === 2 || (e.status !== 429 && e.status < 500)) throw e;
+      const wait = e.code === 'RATE_LIMITED' ? (e.retryAfter * 1000 || 1000) : 1000 * 2 ** attempt;
       await sleep(wait);
     }
   }
@@ -92,10 +93,15 @@ async function finishJob(sub) {
   const jobId = jobIdOf(sub);
   if (!jobId) throw Object.assign(new Error('provider: no job id'), { code: 'PROVIDER_ERROR' });
   const status = await pollJob(jobId);
+  if (!TERMINAL.has(status.status)) throw Object.assign(new Error('provider poll timed out'), { code: 'PROVIDER_ERROR' });
   if (status.status === 'failed' || status.status === 'rejected') {
     throw Object.assign(new Error(`provider job ${status.status}`), { code: 'PROVIDER_ERROR', status: status.status, detail: status });
   }
-  return { jobId, results: await getJson(`/doc-ai/v1/job/${jobId}/results`) };
+  const results = await getJson(`/doc-ai/v1/job/${jobId}/results`);
+  if (status.status === 'partially_completed') {
+    results.usage = { ...status.usage, ...results.usage, partial: true };
+  }
+  return { jobId, results };
 }
 
 function filePart(file, filename) {
@@ -105,11 +111,13 @@ function filePart(file, filename) {
 export async function classify(file, opts = {}) {
   const form = new FormData();
   form.append('file', filePart(file), opts.filename || 'document.pdf');
-  if (opts.categories) form.append('categories', JSON.stringify(opts.categories));
+  form.append('language', opts.language || 'en-IN');
+  if (opts.categories) form.append('config', JSON.stringify({ categories: opts.categories }));
   const sub = await submitWithRetry('/doc-ai/v1/job/classify', form);
   const { jobId, results } = await finishJob(sub);
   const r = results.result || results;
-  return { type: r.type || r.classification || '', confidence: r.confidence ?? 0, reasoning: r.reasoning, job_id: jobId };
+  return { type: r.type || r.classification || '', confidence: r.confidence ?? 0, reasoning: r.reasoning,
+    usage: results.usage, job_id: jobId };
 }
 
 // Normalize the API's mirrored nested annotations into the flat path map the
@@ -142,7 +150,7 @@ export async function extract(file, schema, opts = {}) {
   form.append('model', SARVAM_VISION_MODEL);
   if (opts.instructions) form.append('instructions', opts.instructions);
   if (opts.auto_orient != null) form.append('auto_orient', String(opts.auto_orient));
-  const extra = opts.idempotency_key ? { 'Idempotency-Key': opts.idempotency_key } : {};
+  const extra = { 'Idempotency-Key': opts.idempotency_key || id('extract') };
   const sub = await submitWithRetry('/doc-ai/v1/job/extract', form, extra);
   const { jobId, results } = await finishJob(sub);
   return {
@@ -162,7 +170,7 @@ export async function parse(file, opts = {}) {
   form.append('output_format', opts.output_format || 'md');
   const sub = await submitWithRetry('/doc-ai/v1/job/parse', form);
   const { jobId, results } = await finishJob(sub);
-  return { markdown: results.markdown, html: results.html, pages: results.pages || [], job_id: jobId };
+  return { markdown: results.markdown, html: results.html, pages: results.pages || [], usage: results.usage, job_id: jobId };
 }
 
 export async function split(file, opts = {}) {

@@ -9,8 +9,44 @@ process.env.PRAMAAN_PROVIDER = 'mock';
 
 const LIVE = process.argv.includes('--live');
 
-const { ROOT_DIR, DATA_DIR, REPORTS_DIR, SARVAM_API_KEY } = await import('../src/config.mjs');
-const { valuesEqual, normValue, nowIso } = await import('../src/util.mjs');
+const { ROOT_DIR, DATA_DIR, REPORTS_DIR, SARVAM_API_KEY, SARVAM_PRICES } = await import('../src/config.mjs');
+const { valuesEqual, normValue, nowIso, sha256FileBuf } = await import('../src/util.mjs');
+const { schemaFor } = await import('../src/schemas.mjs');
+
+// Never expand an ambiguous filename or typo into a paid batch.
+const paidFiles = new Map();
+if (LIVE || process.argv.includes('--estimate')) {
+  const options = new Map();
+  for (const arg of process.argv.slice(2)) {
+    if (arg === '--live' || arg === '--estimate') continue;
+    const match = /^--(scenario|file|max-inr)=([^=]+)$/.exec(arg);
+    if (!match || options.has(match[1])) throw new Error('Invalid or duplicate evaluation option');
+    options.set(match[1], match[2]);
+  }
+  const registry = JSON.parse(readFileSync(join(ROOT_DIR, 'samples', 'index.json'), 'utf8'));
+  let estimate = 0;
+  for (const sc of registry.scenarios) {
+    if (options.has('scenario') && sc.id !== options.get('scenario')) continue;
+    const sidecar = JSON.parse(readFileSync(join(ROOT_DIR, sc.dir, 'sidecar.json'), 'utf8'));
+    for (const [name, meta] of Object.entries(sidecar.documents)) {
+      if (options.has('file') && name !== options.get('file')) continue;
+      const price = meta.pages * SARVAM_PRICES['extract_' + schemaFor(meta.type)?.mode];
+      if (!Number.isFinite(price) || price <= 0) throw new Error('Cannot price document');
+      paidFiles.set(sc.id + '/' + name, meta.sha256);
+      estimate += price;
+    }
+  }
+  if (!paidFiles.size || (options.has('file') && paidFiles.size !== 1)) {
+    throw new Error('Select a matching --scenario and unique --file');
+  }
+  console.log(`Live Extract estimate: ₹${estimate.toFixed(2)} before tax for ${paidFiles.size} document(s).`);
+  if (process.argv.includes('--estimate')) process.exit(0);
+  const limit = Number(options.get('max-inr'));
+  if (!Number.isFinite(limit) || limit < estimate || !SARVAM_API_KEY) {
+    console.error('No requests sent. Live evaluation requires a key and --max-inr covering the estimate.');
+    process.exit(1);
+  }
+}
 
 // Isolated eval database under data/, disconnected from the operator DB.
 const dbDir = mkdtempSync(join(DATA_DIR, 'eval-'));
@@ -296,18 +332,20 @@ if (LIVE) {
     failures.push('live pass requested but SARVAM_API_KEY missing');
   } else {
     const { extract } = await import('../src/providers/sarvam.mjs');
-    const { schemaFor } = await import('../src/schemas.mjs');
     const familyStats = {};
-    for (const sc of SCENARIOS) {
+    liveBatch: for (const sc of SCENARIOS) {
       const golden = JSON.parse(readFileSync(join(ROOT_DIR, 'samples', sc.dir, 'golden.json'), 'utf8'));
       const sidecar = JSON.parse(readFileSync(join(ROOT_DIR, 'samples', sc.dir, 'sidecar.json'), 'utf8'));
       for (const [filename, meta] of Object.entries(sidecar.documents)) {
+        const selection = sc.id + '/' + filename;
+        if (!paidFiles.has(selection)) continue;
         const schema = schemaFor(meta.type);
         if (!schema) continue;
         const family = FAMILY[meta.type] || 'Other';
         if (!familyStats[family]) familyStats[family] = { tp: 0, fp: 0, fn: 0 };
         try {
           const file = readFileSync(join(ROOT_DIR, 'samples', sc.dir, filename));
+          if (sha256FileBuf(file) !== paidFiles.get(selection)) throw new Error('Sample changed since pricing');
           const res = await extract(file, schema.schema, {
             filename, language: meta.language, mode: schema.mode, instructions: schema.instructions,
           });
@@ -329,6 +367,7 @@ if (LIVE) {
         } catch (err) {
           log(`ERROR: live extract failed for ${sc.id}/${filename}: ${err.message}`);
           failures.push(`live extract failed: ${sc.id}/${filename}: ${err.message}`);
+          break liveBatch;
         }
       }
     }

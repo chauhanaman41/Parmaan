@@ -1,4 +1,4 @@
-// Live Sarvam checks — skipped when SARVAM_API_KEY is absent (TEST_PLAN §4).
+// Only the dedicated npm script authorizes these two paid requests.
 // With a key: one live extract on samples/banking/pan_card.pdf plus one live
 // chat call. Asserts annotation normalization and structured selection.
 import { test } from 'node:test';
@@ -9,8 +9,9 @@ import { ROOT_DIR, SARVAM_API_KEY } from '../src/config.mjs';
 import { schemaFor } from '../src/schemas.mjs';
 import { deepGet } from '../src/util.mjs';
 
-const live = Boolean(SARVAM_API_KEY);
-const skip = live ? false : 'SARVAM_API_KEY not set';
+const live = process.env.npm_lifecycle_event === 'test:live';
+if (live && !SARVAM_API_KEY) throw new Error('Paid smoke test requires SARVAM_API_KEY');
+const skip = live ? false : 'offline by default, use npm run test:live for paid checks';
 
 test('sarvam: live extract on pan_card.pdf normalizes annotations', { skip }, async () => {
   const { extract } = await import('../src/providers/sarvam.mjs');
@@ -45,14 +46,14 @@ test('sarvam: live extract on pan_card.pdf normalizes annotations', { skip }, as
 });
 
 test('sarvam: live chat call returns structured type selection', { skip }, async () => {
-  const { reason } = await import('../src/providers/llm.mjs');
+  const { reasonSarvam: reason } = await import('../src/providers/llm.mjs');
   const res = await reason('director_pick', [], {
     question: 'show a sankey of the money flow',
     typeHints: [{ id: 62, name: 'sankey', when: 'money flows between nodes' }],
     forceMock: false,
   });
   const ids = res.json && res.json.type_ids;
-  assert.ok(Array.isArray(ids), `structured type_ids expected, got ${JSON.stringify(res)}`);
+  assert.deepEqual(ids, [62]);
   for (const tid of ids) {
     assert.ok(Number.isInteger(tid) && tid >= 1 && tid <= 100, `type id in range 1..100: ${tid}`);
   }

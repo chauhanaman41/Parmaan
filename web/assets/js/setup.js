@@ -87,7 +87,7 @@
       expected: 'If SARVAM_API_KEY stays empty (or you skip creating .env), Pramaan automatically boots in Mock Mode with zero credits consumed.',
       trouble: 'Never commit .env or paste SARVAM_API_KEY into code or git. Set PRAMAAN_PROVIDER=mock to force offline mode even if a key is present in .env.',
       bullets: [
-        'PRAMAAN_PROVIDER=auto → uses sarvam iff SARVAM_API_KEY is set, else deterministic mock.',
+        'PRAMAAN_PROVIDER=auto stays offline. Use npm run start:live for a paid session.',
         'HOST=127.0.0.1 and PORT=4310 keep the local workbench bound strictly to loopback.',
         'AUTO_TRUST=0.90 and REVIEW_BAND=0.60 control confidence auto-routing thresholds.',
       ],
@@ -105,7 +105,7 @@
         ps: '# Optional offline verification (zero API credits):\nnpm test\nnpm run eval\nnpm run demo',
         sh: '# Optional offline verification (zero API credits):\nnpm test\nnpm run eval\nnpm run demo',
       },
-      expected: 'In Mock Mode: unit/integration tests pass (live Sarvam tests skip cleanly without a key), eval writes reports/eval-report.md, and demo prints B1–B11 outputs + cost table.',
+      expected: 'In Mock Mode: unit/integration tests pass (paid tests require npm run test:live), eval writes reports/eval-report.md, and demo prints B1–B11 outputs + cost table.',
       trouble: 'Do NOT pass --live to npm run eval unless you intentionally want to consume live Sarvam API credits.',
       bullets: [
         'You can safely skip straight to Step 6 if you just want to launch the web app immediately.',

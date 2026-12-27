@@ -67,8 +67,7 @@ recall, calibration table, and pass/fail summary with exit code 0/1.
   size < 1 MiB, enum values present).
 - `pipeline.test.mjs` — each golden sample: pipeline runs, report contains expected
   answer types, flags match `expected_flags`, every value cited, cost > 0.
-- `sarvam.test.mjs` — real provider is skipped when `SARVAM_API_KEY` is absent;
-  otherwise one live extract on `samples/banking/pan_card.pdf` plus one live chat call. Assert annotation normalization and structured selection. Keep live checks separate from deterministic test fixtures.
+- `sarvam.test.mjs` — skipped in npm test. Only `npm run test:live` with a key runs one live extract on `samples/banking/pan_card.pdf` plus one live chat call. Assert annotation normalization and structured selection. Keep live checks separate from deterministic test fixtures.
 
 ## 5. Exit criteria (must all pass for "no issues")
 
@@ -82,6 +81,6 @@ recall, calibration table, and pass/fail summary with exit code 0/1.
 
 ## 6. Scoring and isolation
 
-Use a fresh SQLite file under data/ per suite and evaluation, disconnected from the operator DB. Mandatory evaluation always uses mock, even with a key. The explicit --live option adds a separately labeled live pass with the family targets in EXTRACTION_SCHEMAS §6 and no injected degradation. Report live errors separately and exit nonzero for a requested live pass that cannot complete.
+Use a fresh SQLite file under data/ per suite and evaluation, disconnected from the operator DB. Mandatory evaluation always uses mock, even with a key. The explicit --live option with --max-inr covering the estimate adds a separately labeled live pass with the family targets in EXTRACTION_SCHEMAS §6 and no injected degradation. Report live errors separately and exit nonzero for a requested live pass that cannot complete.
 
 Compare by scenario, filename and indexed leaf path. Normalize typed dates (ISO or DD/MM/YYYY), amounts to integer paise and strings by trimming, NFKC, lowercase and whitespace collapse. Keep identifiers as strings. A wrong value counts as both FP and FN, extra as FP, absent as FN. Matching nulls are excluded. F1 = 2TP/(2TP+FP+FN), empty against empty scores 1. Report micro counts per path and per document. Exact match requires zero FP and FN. Calibration uses [0,.6), [.6,.9), [.9,1]. Fail on missing inputs, unexpected flags or queue counts, missing required answers, uncited facts, invalid references or failed audit, even with high F1. Check SAMPLE_DOCUMENTS §10 on normal runs and one additional targeted QC.CONF.01 on each degraded run. Compare deterministic output after replacing opaque ids, timestamps and elapsed times with stable placeholders.

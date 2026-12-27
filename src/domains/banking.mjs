@@ -239,7 +239,7 @@ export async function buildReport(store, { intakeDate, domain = 'banking', ledge
   }
 
   // Plain-language narrative (once per banking report; Hindi for Hindi files).
-  if (answers.length) await narrate(answers[0], 'narrative', store.evidence(), { language: isHindi(store) ? 'hi-IN' : 'en-IN', ledger });
+  if (kpiEv.length) await narrate(answers[0], 'narrative', kpiEv, { language: isHindi(store) ? 'hi-IN' : 'en-IN', ledger });
 
   return answers;
 }

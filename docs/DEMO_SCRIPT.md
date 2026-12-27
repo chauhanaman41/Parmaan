@@ -79,7 +79,7 @@ Explain that the offline demo uses synthetic fixtures with the same normalized i
 
 ## Scene 7 — Real Sarvam mode (1 min, optional)
 
-If a key is available: set `SARVAM_API_KEY`, restart, `/health` shows
+If a key is available: set `SARVAM_API_KEY`, run `npm run start:live`, `/health` shows
 `provider: "sarvam"`, rerun Scene 1 — same report shape, live annotations from
 Sarvam Vision, per-field confidence distributions.
 

@@ -199,7 +199,7 @@ export function evidenceOf(caseId, { active = true } = {}) {
     SELECT e.* FROM evidence e
     JOIN (SELECT doc_id, field_path, MAX(revision) AS r FROM evidence WHERE case_id = ? GROUP BY doc_id, field_path) m
       ON e.doc_id = m.doc_id AND e.field_path = m.field_path AND e.revision = m.r
-    WHERE e.case_id = ? ORDER BY e.id`).all(caseId, caseId);
+    WHERE e.case_id = ? ORDER BY e.rowid`).all(caseId, caseId);
 }
 
 export function addFlag({ caseId, subject, ruleId, severity, title, detail, evidenceIds, reviewRequired, status }) {
@@ -234,7 +234,7 @@ export function addAnswer({ caseId, typeId, type, category, title, narrative, da
 }
 
 export function answersOf(caseId) {
-  return db.prepare('SELECT * FROM answers WHERE case_id = ? ORDER BY id').all(caseId);
+  return db.prepare('SELECT * FROM answers WHERE case_id = ? ORDER BY rowid').all(caseId);
 }
 
 export function addQuestion({ caseId, question, createdAt }) {

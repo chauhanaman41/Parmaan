@@ -61,7 +61,7 @@ expected page counts and SHA-256 hashes matching a second generation on the same
 1. `src/providers/mock.mjs` — deterministic: resolves the sidecar for a file by
    relative path + `sha256` fallback, applies `degrade` knobs (confidence overrides),
    returns normalized shapes for `classify | extract | parse | translate | split`
-   with a short seeded delay (200–400 ms via `sleep`).
+   without artificial delay.
 2. `src/providers/sarvam.mjs` — real endpoints via `fetch`; job submit → poll
    (5 s interval, 30 min cap) → results/download; `401/402/429/5xx` handling and
    `Idempotency-Key` per AGENTS.md; annotation normalization (`annotations` →
@@ -204,7 +204,7 @@ prints all 11 outputs + cost comparison.
   challenge outputs + the four cross-cutting outputs.
 - `npm test` 0 failures; `npm run eval` all gates green; `npm run demo` exit 0.
 - Gallery renders 100/100 answer types; ask-box answers adapt per intent.
-- Real-mode code path exists and is exercised when `SARVAM_API_KEY` is set
+- Real-mode code path exists and is exercised when `npm run test:live` is explicitly invoked with a key
   (at minimum: one live extract + one live chat call; documented in
   `docs/TEST_PLAN.md` §4 `sarvam.test.mjs`).
 - Every evaluation criterion in `docs/EVALUATION_CHECKLIST.md` has a working

@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SAMPLES_DIR } from '../config.mjs';
-import { sha256FileBuf, sleep } from '../util.mjs';
+import { sha256FileBuf } from '../util.mjs';
 
 export const kind = 'mock';
 
@@ -37,25 +37,17 @@ function resolve(file) {
   const sha = sha256FileBuf(buf);
   const entry = getIndex().get(sha);
   if (!entry) throw new Error('mock: unknown file (no matching sidecar sha256)');
-  return { buf, sha, ...entry };
-}
-
-// Seeded per-document delay: first SHA-256 byte modulo 201 plus 200 ms.
-async function mockDelay(buf) {
-  const firstByte = parseInt(sha256FileBuf(buf).slice(0, 2), 16);
-  await sleep((firstByte % 201) + 200);
+  return entry;
 }
 
 export async function classify(file, opts = {}) {
-  const { buf, doc } = resolve(file);
-  await mockDelay(buf);
+  const { doc } = resolve(file);
   const c = doc.classify;
   return { type: c.type, confidence: c.confidence, reasoning: c.reasoning, review_flag: c.review_flag, job_id: c.job_id };
 }
 
 export async function extract(file, schema, opts = {}) {
-  const { buf, filename, doc } = resolve(file);
-  await mockDelay(buf);
+  const { filename, doc } = resolve(file);
   const ex = doc.extract;
   const annotations = JSON.parse(JSON.stringify(ex.annotations));
   const degrade = opts.degrade && opts.degrade[filename];
@@ -75,22 +67,19 @@ export async function extract(file, schema, opts = {}) {
 }
 
 export async function parse(file, opts = {}) {
-  const { buf, filename, doc } = resolve(file);
-  await mockDelay(buf);
+  const { filename, doc } = resolve(file);
   if (doc.parse) return doc.parse;
   return { markdown: '', pages: [], job_id: `mock_${filename}_parse` };
 }
 
 export async function translate(file, opts = {}) {
-  const { buf, filename } = resolve(file);
-  await mockDelay(buf);
+  const { filename } = resolve(file);
   const target = opts.target_language || 'hi-IN';
   return { translated: `[${target}] mock translation of ${filename}`, job_id: `mock_${filename}_translate` };
 }
 
 export async function split(file, opts = {}) {
-  const { buf, filename, doc } = resolve(file);
-  await mockDelay(buf);
+  const { filename, doc } = resolve(file);
   if (doc.split) return doc.split;
   return { segments: [{ start: 1, end: doc.pages, type: doc.type }], job_id: `mock_${filename}_split` };
 }

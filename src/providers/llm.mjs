@@ -3,15 +3,9 @@
 // notice_explain, summarize, translate. Prose answers carry claim citations;
 // selection answers return JSON.
 import { SARVAM_BASE_URL, SARVAM_API_KEY, SARVAM_LLM_MODEL, providerMode } from '../config.mjs';
-import { safeJsonParse, inr } from '../util.mjs';
+import { safeJsonParse, inr, sleep } from '../util.mjs';
 
-export const kind = (() => {
-  try {
-    return providerMode() === 'sarvam' ? 'sarvam-105b' : 'rules';
-  } catch {
-    return 'rules';
-  }
-})();
+export const kind = providerMode() === 'sarvam' ? 'sarvam-105b' : 'rules';
 
 // Mock reasoning budgets 1,500 input + 400 output tokens per task (BUSINESS_CASE §2).
 const ESTIMATED_IN = 1500;
@@ -48,11 +42,11 @@ function mockNarrative(evidence, ctx = {}) {
   const hi = ctx.language === 'hi-IN';
   const byDoc = groupBy(evidence, 'doc_id');
   const sentences = [];
-  for (const [docId, evs] of Object.entries(byDoc)) {
+  for (const evs of byDoc.values()) {
     const label = hi ? 'दस्तावेज़' : 'document';
-    sentences.push(`${label} ${docId}: ` + evs.map((e) => `${e.field_path}=${fmt(e.value)}`).join(', '));
+    sentences.push(`${label} ${sentences.length + 1}: ` + evs.slice(0, 4).map((e) => `${e.field_path}=${fmt(e.value)}`).join(', '));
   }
-  const intro = hi ? 'खाता विवरण का सारांश: ' : 'Statement summary: ';
+  const intro = hi ? 'दस्तावेज़ सारांश: ' : 'Document highlights: ';
   return { text: intro + sentences.join('; ') + '.', json: { claims: claimsOf(evidence) } };
 }
 
@@ -93,14 +87,21 @@ export async function reasonMock(task, evidence = [], ctx = {}) {
 }
 
 async function chat(messages, { json = false } = {}) {
-  const body = { model: SARVAM_LLM_MODEL, messages };
+  const body = { model: SARVAM_LLM_MODEL, messages, max_tokens: json ? 256 : 1024 };
   if (json) body.response_format = { type: 'json_object' };
-  const res = await fetch(`${SARVAM_BASE_URL}/v2/chat/completions`, {
-    method: 'POST',
-    headers: { 'api-subscription-key': SARVAM_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (res.status === 401) throw Object.assign(new Error('unauthorized (bad api-subscription-key)'), { code: 'UNAUTHORIZED' });
+  let res;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    res = await fetch(`${SARVAM_BASE_URL}/v2/chat/completions`, {
+      method: 'POST',
+      headers: { 'api-subscription-key': SARVAM_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (attempt === 2 || (res.status !== 429 && res.status < 500)) break;
+    await res.body?.cancel();
+    await sleep(res.status === 429 ? (Number(res.headers.get('retry-after')) || 1) * 1000 : 1000 * 2 ** attempt);
+  }
+  if (res.status === 429) throw Object.assign(new Error('rate limited'), { code: 'RATE_LIMITED', status: 429 });
+  if (res.status === 401 || res.status === 403) throw Object.assign(new Error('unauthorized (bad api-subscription-key)'), { code: 'UNAUTHORIZED' });
   if (res.status === 402) throw Object.assign(new Error('insufficient_quota_error'), { code: 'INSUFFICIENT_CREDITS' });
   if (!res.ok) throw Object.assign(new Error(`llm ${res.status}`), { code: 'PROVIDER_ERROR', status: res.status });
   const data = await res.json();
@@ -132,14 +133,15 @@ export async function reasonSarvam(task, evidence = [], ctx = {}) {
   const evLines = evidence.map((e) => `${e.id} ${e.field_path}=${fmt(e.value)}`).join('\n');
   const parseNote = ctx.parse_text ? `\nFull document text (parsed):\n${ctx.parse_text}` : '';
   const { content, input, output } = await chat([
-    { role: 'system', content: systemPrompt(ctx) },
-    { role: 'user', content: `${task}\nLanguage: ${ctx.language || 'en-IN'}\nEvidence:\n${evLines}${parseNote}` },
+    { role: 'system', content: systemPrompt({ language: ctx.target_language || ctx.language }) },
+    { role: 'user', content: `${task}\n${ctx.question || ''}\nLanguage: ${ctx.target_language || ctx.language || 'en-IN'}\nEvidence:\n${evLines}${parseNote}` },
   ]);
   ledgerAdd(ctx.ledger, input ?? ESTIMATED_IN, output ?? ESTIMATED_OUT, input == null || output == null);
   return { text: content, json: { claims: [] } };
 }
 
 export async function reason(task, evidence = [], ctx = {}) {
+  if (ctx.ledger?.localRevision) return reasonMock(task, evidence, ctx);
   if (ctx.forceMock || kind === 'rules') {
     const res = reasonMock(task, evidence, ctx);
     ledgerAdd(ctx.ledger, ESTIMATED_IN, ESTIMATED_OUT, true);

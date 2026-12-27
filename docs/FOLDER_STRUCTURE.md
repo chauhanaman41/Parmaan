@@ -96,6 +96,7 @@ D:\Forge
 │   ├── director.test.mjs
 │   ├── gallery.test.mjs
 │   ├── pipeline.test.mjs
+│   ├── spending.test.mjs
 │   └── sarvam.test.mjs
 ├── reports/                         (generated, gitignored) eval-report.md
 └── data/                            (generated, gitignored) pramaan.db + uploaded originals
@@ -112,6 +113,8 @@ D:\Forge
   "engines": { "node": ">=22.13.0" },
   "scripts": {
     "start": "node src/server.mjs",
+    "start:live": "node src/server.mjs --live",
+    "test:live": "node --test tests/sarvam.test.mjs",
     "test": "node --test",
     "eval": "node eval/harness.mjs",
     "demo": "node tools/demo.mjs",
@@ -128,7 +131,7 @@ Loads `.env` if present (never overrides real env vars). Exports: `ROOT_DIR`,
 `SARVAM_BASE_URL` (default `https://api.sarvam.ai`), `SARVAM_VISION_MODEL`
 (default `sarvam-vision-v1`), `SARVAM_LLM_MODEL` (default `sarvam-105b`), `HOST`
 (`127.0.0.1`), `PORT` (4310), `AUTO_TRUST` (0.90), `REVIEW_BAND` (0.60),
-`RETAIN_RAW` (from SARVAM_RETAIN_RAW, default 0), `providerMode()` (`auto` → `sarvam` iff key present else `mock`),
+`RETAIN_RAW` (from SARVAM_RETAIN_RAW, default 0), `providerMode()` (`auto` → `mock`, explicit live session requires key),
 price tables `SARVAM_PRICES = {parse:0.5, extract_basic:1.0, extract_advanced:2.5,
 split:0.75, classify:0.5, translate_per_1000_chars:5}`, `SARVAM_LLM_PRICE_IN=10`, `SARVAM_LLM_PRICE_OUT=25`,
 `INFRA_PER_CASE_INR=3`. Creates `data/` and `reports/` on import.

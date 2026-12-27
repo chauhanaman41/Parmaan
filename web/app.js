@@ -7,7 +7,6 @@
   const R = window.PRAMAAN_RENDER;
   const main = document.getElementById('main');
   const tabs = document.getElementById('tabs');
-  const healthEl = document.getElementById('health');
   const healthDot = document.getElementById('health-dot');
   const healthText = document.getElementById('health-text');
   const toastEl = document.getElementById('toast');
@@ -122,21 +121,28 @@
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  tabs.addEventListener('click', (event) => {
+    const tab = event.target.closest('[data-route]');
+    if (tab) location.hash = tab.dataset.route;
+  });
 
   // ---- Demo view --------------------------------------------------------------
 
   async function demoView() {
     const { json } = await api('/api/demo');
+    const live = json.provider === 'sarvam';
     main.replaceChildren(
-      h('div', { class: 'page-head' }, h('h1', {}, 'Demo scenarios'), h('span', { class: 'sub' }, 'Five committed sample files, run end to end with the mock provider')),
+      h('div', { class: 'page-head' }, h('h1', {}, 'Demo scenarios'), h('span', { class: 'sub' },
+        live ? 'Live Sarvam · Paid requests. Restart with npm start for offline demos.' : 'Five offline scenarios · No credits used')),
       h('div', { class: 'grid cols-2' }, ...json.scenarios.map((s) => {
         const card = h('div', { class: 'card' },
           h('div', { class: 'flex spread' }, h('h2', {}, s.name), badge(s.domain, 'neutral')),
           h('div', { class: 'dim mb' }, s.description),
           h('div', { class: 'dim mb' }, (s.files || []).join(', ')),
           h('div', { class: 'flex' },
-            h('button', { class: 'btn', onclick: () => runDemo(s.id, card) }, 'Run pipeline'),
-            h('span', { class: 'dim', style: 'font-size:12px;' }, 'uses the deterministic mock provider — no API key needed')));
+            h('button', { class: 'btn', onclick: () => runDemo(s.id, card) }, live ? 'Run live' : 'Run pipeline'),
+            h('span', { class: 'dim', style: 'font-size:12px;' }, live
+              ? `Est. ₹${s.document_inr} for documents + chat and tax` : 'Local fixtures · ₹0 billed')));
         return card;
       })),
     );
@@ -144,8 +150,12 @@
 
   async function runDemo(scenarioId, card) {
     card.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-    card.appendChild(h('div', { class: 'mt' }, h('span', { class: 'spinner' }), 'Creating case…'));
     try {
+      if (!await confirmLive('Send these sample documents to Sarvam and spend credits?')) {
+        card.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+        return;
+      }
+      card.appendChild(h('div', { class: 'mt' }, h('span', { class: 'spinner' }), 'Creating case…'));
       const { json } = await api('/api/cases', { method: 'POST', body: { name: `Demo — ${scenarioId}`, sample: scenarioId } });
       sessionStorage.setItem('pramaan-autorun', json.case.id);
       location.hash = `#/case/${json.case.id}`;
@@ -153,6 +163,11 @@
       toast(e.message, true);
       card.querySelectorAll('button').forEach((b) => { b.disabled = false; });
     }
+  }
+
+  async function confirmLive(message) {
+    const { json } = await api('/health');
+    return json.provider === 'mock' || window.confirm(message);
   }
 
   // ---- Cases view -------------------------------------------------------------
@@ -205,12 +220,19 @@
       const files = [...rows.values()].map(({ file, lang }) => ({ name: file.name, language: lang.value, file }));
       if (!files.length) return toast('Select 1–20 PDF / PNG / JPEG files', true);
       submit.disabled = true;
-      status.replaceChildren(h('span', { class: 'spinner' }), 'Uploading…');
       try {
+        if (!await confirmLive('Send these files to Sarvam? Document processing costs up to ₹3.50 per page for classification, extraction and parsing, plus chat and tax.')) {
+          submit.disabled = false;
+          return;
+        }
+        status.replaceChildren(h('span', { class: 'spinner' }), 'Uploading…');
         const body = { name: nameInput.value.trim(), domain: domainSelect.value, files: [] };
         for (const f of files) {
           const buf = await f.file.arrayBuffer();
-          const b64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
+          const bytes = new Uint8Array(buf);
+          let binary = '';
+          for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+          const b64 = btoa(binary);
           body.files.push({ name: f.name, language: f.language, dataBase64: b64 });
         }
         const { json } = await api('/api/cases', { method: 'POST', body });
@@ -226,7 +248,7 @@
     return h('div', { class: 'card' },
       h('h2', {}, 'New case'),
       h('div', { class: 'dim mb', style: 'font-size:12px;' },
-        'Files are uploaded only to the local Pramaan server at 127.0.0.1 — nothing leaves your machine.'),
+        'Mock mode accepts sample files locally. Live mode sends documents to Sarvam and uses paid credits.'),
       h('label', { class: 'f' }, h('span', {}, 'Name'), nameInput),
       h('label', { class: 'f' }, h('span', {}, 'Domain'), domainSelect),
       h('label', { class: 'f' }, h('span', {}, 'Documents (1–20; per-file language after selection)'), fileInput),
@@ -277,7 +299,7 @@
       h('div', { class: 'stat-strip' },
         stat(summary ? summary.fields_extracted : '—', 'fields extracted'),
         stat(summary ? summary.flags : '—', 'flags'),
-        stat(summary && summary.cost_inr != null ? `₹${summary.cost_inr}` : '—', 'pipeline cost'),
+        stat(summary && summary.cost_inr != null ? `₹${summary.cost_inr}` : '—', report?.cost?.provider === 'mock' ? 'modeled cost · ₹0 billed' : 'estimated cost'),
         stat(summary && summary.manual_cost_inr != null ? `₹${summary.manual_cost_inr}` : '—', 'manual cost')));
     pane.replaceChildren(head);
 
@@ -408,11 +430,13 @@
       busy));
 
     async function ask() {
+      if (askBtn.disabled) return;
       const question = input.value.trim();
       if (!question) return toast('Type a question first', true);
       askBtn.disabled = true;
       busy.style.display = '';
       try {
+        if (!await confirmLive('Send your question and case evidence to Sarvam? This uses paid chat credits.')) return;
         const { json } = await api(`/api/cases/${caseId}/ask`, { method: 'POST', body: { question } });
         input.value = '';
         if (json.answers && json.answers.length) {
@@ -420,7 +444,7 @@
           for (const a of json.answers) await R.renderAnswer(a, qa);
           wrap.insertBefore(qa, wrap.lastElementChild);
         }
-        toast('Answer added; LLM cost appended to the case ledger');
+        toast('Answer added to the case history');
       } catch (e) {
         toast(e.message, true);
       } finally {
@@ -575,6 +599,8 @@
     const wrap = h('div', {});
     if (!report || !report.cost) { pane.appendChild(h('div', { class: 'empty' }, 'Run the pipeline first.')); return; }
     const cost = report.cost;
+    if (cost.provider === 'mock') wrap.appendChild(h('p', {}, 'Offline simulation • ₹0 billed. The table models a live run.'));
+    if (cost.reused_jobs) wrap.appendChild(h('p', {}, `${cost.reused_jobs} document jobs reused at no extra charge.`));
     const summary = c.summary;
     const rows = [
       ['Classify', cost.classify_inr],

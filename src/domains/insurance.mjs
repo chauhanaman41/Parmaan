@@ -119,7 +119,7 @@ export async function buildReport(store, { intakeDate, domain = 'insurance', fla
   }));
 
   // Plain-language narrative (once per claim report).
-  if (answers.length) await narrate(answers[0], 'narrative', store.evidence(), { language: 'en-IN', ledger });
+  if (intakeEv.length) await narrate(answers[0], 'narrative', intakeEv, { language: 'en-IN', ledger });
 
   return answers;
 }
